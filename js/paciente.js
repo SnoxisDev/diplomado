@@ -291,6 +291,11 @@ function renderDoctorsList(lista) {
             ? `<img src="${drData.photoUrl}" alt="${drData.nombre}" style="width: 100%; height: 100%; object-fit: cover;">`
             : initial;
 
+        const especialidadTxt = drData.especialidad || 'Fisioterapeuta Certificado';
+        const clinicaTxt = drData.clinicaNombre
+            ? `🏥 ${drData.clinicaNombre}${drData.colegiatura ? ` • ${drData.colegiatura}` : ''}`
+            : 'Especialista en rehabilitación biomecánica asistida por visión artificial.';
+
         const card = document.createElement('div');
         card.className = 'modern-doctor-card';
         card.innerHTML = `
@@ -299,12 +304,12 @@ function renderDoctorsList(lista) {
             </div>
             <h3>${drData.nombre || 'Dr. Fisioterapeuta'}</h3>
             <span class="doc-role-subtitle">
-                <i class="fa-solid fa-badge-check"></i> Fisioterapeuta Certificado
+                <i class="fa-solid fa-circle-check"></i> ${especialidadTxt}
             </span>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0 0 15px 0;">
-                Especialista en rehabilitación biomecánica asistida por cámara web.
+            <p style="font-size: 0.84rem; color: var(--text-muted); margin: 0 0 15px 0;">
+                ${clinicaTxt}
             </p>
-            <button class="btn-request-doctor" onclick="enviarSolicitud('${drData.id}', '${drData.nombre}')">
+            <button class="btn-request-doctor" onclick="enviarSolicitud('${drData.id}', '${(drData.nombre || 'Especialista').replace(/'/g, "\\'")}')">
                 <i class="fa-solid fa-user-plus"></i> Solicitar Tratamiento
             </button>
         `;

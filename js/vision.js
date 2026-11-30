@@ -419,7 +419,8 @@ async function finishExercise() {
                 title: '¡Rutina Terminada con Éxito!',
                 html: `
                     <p style="color: #94a3b8; font-size: 0.95rem; margin-bottom: 12px;">Completaste <strong>${count} de ${META_REPS}</strong> repeticiones.</p>
-                    <p style="font-weight: 600; color: #f1f5f9; margin-bottom: 8px;">En la escala del 1 al 10, ¿cuánto dolor sentiste durante este ejercicio?</p>
+                    <p style="font-weight: 600; color: #f1f5f9; margin-bottom: 8px;">Escala EVA (1 al 10): ¿Cuánto dolor sentiste durante este ejercicio?</p>
+                    <small style="color: #64748b;">1 = Sin dolor • 5 = Dolor moderado • 10 = Dolor intenso</small>
                 `,
                 icon: 'question',
                 input: 'range',
@@ -429,12 +430,18 @@ async function finishExercise() {
                 confirmButtonText: 'Guardar y Finalizar'
             });
 
-            // Guardar dolor
+            const dolorRegistrado = parseInt(nivelDolor || 1);
+
+            // Sincronizar dolor directamente en la asignación y en colección evaluaciones_dolor
+            await updateDoc(taskRef, {
+                nivel_dolor: dolorRegistrado
+            });
+
             await addDoc(collection(db, "evaluaciones_dolor"), {
                 id_asignacion: ASSIGNMENT_ID,
                 tipo_ejercicio: EXERCISE_TYPE,
                 lado: currentSide,
-                nivel_dolor: parseInt(nivelDolor || 1),
+                nivel_dolor: dolorRegistrado,
                 fecha: new Date()
             });
             

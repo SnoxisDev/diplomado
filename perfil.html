@@ -3,74 +3,390 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Perfil - TeleRehab</title>
+    <title>SIRA - Mi Perfil e Identidad Clínica</title>
+
+    <!-- Metadatos PWA para Móvil (Android & iOS) -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0b1120">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SIRA">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .profile-layout {
+            max-width: 820px;
+            margin: 30px auto 50px auto;
+            padding: 0 20px;
+        }
+
+        .avatar-upload-wrapper {
+            position: relative;
+            width: 118px;
+            height: 118px;
+            margin: 0 auto 14px auto;
+            cursor: pointer;
+        }
+
+        .avatar-circle-pro {
+            width: 118px;
+            height: 118px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            border: 3px solid rgba(59, 130, 246, 0.55);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: #ffffff;
+            overflow: hidden;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .avatar-upload-wrapper:hover .avatar-circle-pro {
+            transform: scale(1.03);
+            border-color: #38bdf8;
+        }
+
+        .avatar-camera-badge {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #10b981;
+            border: 3px solid #0f172a;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .section-divider-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(59, 130, 246, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #60a5fa;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 16px;
+        }
+
+        .pro-field-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #94a3b8;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .pro-input {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(11, 17, 32, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #f8fafc;
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .pro-input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+        }
+
+        /* Caja de Logo Marca Blanca */
+        .brand-logo-box {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            background: rgba(11, 17, 32, 0.65);
+            border: 1px dashed rgba(59, 130, 246, 0.4);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .clinic-logo-preview {
+            width: 96px;
+            height: 68px;
+            border-radius: 10px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            flex-shrink: 0;
+            color: #64748b;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 4px;
+        }
+
+        .clinic-logo-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* Pad de Firma Digital Médica */
+        .signature-pad-container {
+            background: #f8fafc;
+            border: 2px solid rgba(59, 130, 246, 0.45);
+            border-radius: 14px;
+            padding: 10px;
+            position: relative;
+            margin-bottom: 10px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        #signatureCanvas {
+            width: 100%;
+            height: 155px;
+            display: block;
+            cursor: crosshair;
+            touch-action: none;
+            border-radius: 8px;
+            background: #ffffff;
+        }
+
+        .signature-baseline {
+            position: absolute;
+            bottom: 34px;
+            left: 28px;
+            right: 28px;
+            border-bottom: 1px dashed #cbd5e1;
+            pointer-events: none;
+            text-align: center;
+        }
+
+        .signature-baseline span {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            background: #ffffff;
+            padding: 0 8px;
+            position: relative;
+            top: 8px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 640px) {
+            .brand-logo-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
 </head>
-<body>
+<body style="background-color: #0b1120; min-height: 100vh;">
 
-    <div class="header" style="display: flex; justify-content: space-between; align-items: center;">
-        <button id="btnBack" class="btn" style="background: transparent; border: 1px solid var(--border); color: var(--text-main);">
-            <i class="fa-solid fa-arrow-left"></i> Volver
-        </button>
-        <h1>Editar Perfil</h1>
-    </div>
-
-    <div class="container" style="max-width: 600px;">
-        
-        <div class="card">
-            <div style="text-align: center; margin-bottom: 30px;">
-               <div id="avatarPreview" style="width: 100px; height: 100px; background: var(--primary); border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: white; border: 3px solid var(--bg-card); box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); overflow: hidden;"></div>
-                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 10px;">Tu foto pública</p>
+    <!-- APP BAR SUPERIOR SIRA 3.0 -->
+    <header class="pro-app-header">
+        <a href="index.html" class="pro-brand-group" title="Ir al Inicio">
+            <img src="img/logo-sira.png.png" alt="SIRA" class="pro-brand-logo">
+            <div class="pro-brand-text">
+                <span class="pro-brand-title">SIRA</span>
+                <span class="pro-brand-sub"><i class="fa-solid fa-id-card-clip"></i> Configuración de Perfil</span>
             </div>
+        </a>
 
-            <form id="profileForm">
-                
-                <label style="font-size: 0.8rem; color: var(--text-muted);">URL de tu Foto (Opcional)</label>
-                <input type="url" id="photoUrl" placeholder="https://ejemplo.com/mifoto.jpg">
+        <div class="pro-header-actions">
+            <span id="rolePillHeader" class="hero-status-pill status-search" style="font-size: 0.75rem; padding: 5px 12px;">
+                <i class="fa-solid fa-user"></i> Cuenta SIRA
+            </span>
+            <button id="btnBack" type="button" class="btn" style="background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); color: #f8fafc; padding: 8px 16px; border-radius: 20px; font-size: 0.85rem;">
+                <i class="fa-solid fa-arrow-left"></i> Volver al Panel
+            </button>
+        </div>
+    </header>
 
-                <label style="font-size: 0.8rem; color: var(--text-muted);">Nombre Completo</label>
-                <input type="text" id="nombre" required>
+    <div class="profile-layout">
+        <form id="profileForm">
+
+            <!-- TARJETA 1: IDENTIDAD PERSONAL Y FOTO -->
+            <div class="pro-card" style="margin-bottom: 24px;">
+                <div style="text-align: center; margin-bottom: 24px;">
+                    <div class="avatar-upload-wrapper" id="avatarTrigger" title="Toca para elegir una foto de tu galería">
+                        <div id="avatarPreview" class="avatar-circle-pro">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div class="avatar-camera-badge">
+                            <i class="fa-solid fa-camera"></i>
+                        </div>
+                    </div>
+                    <input type="file" id="avatarFileInput" accept="image/*" style="display: none;">
+                    
+                    <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 8px;">
+                        <button type="button" id="btnPickAvatar" class="btn" style="background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(59, 130, 246, 0.4); color: #60a5fa; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem;">
+                            <i class="fa-solid fa-image"></i> Subir Foto desde Dispositivo
+                        </button>
+                        <button type="button" id="btnToggleUrlInput" class="btn" style="background: transparent; border: 1px solid rgba(255,255,255,0.1); color: #94a3b8; padding: 6px 12px; border-radius: 20px; font-size: 0.78rem;">
+                            <i class="fa-solid fa-link"></i> Usar enlace URL
+                        </button>
+                    </div>
+
+                    <div id="urlInputWrapper" style="display: none; max-width: 420px; margin: 12px auto 0 auto; text-align: left;">
+                        <label class="pro-field-label" for="photoUrl">Enlace directo de imagen (Opcional)</label>
+                        <input type="url" id="photoUrl" class="pro-input" placeholder="https://ejemplo.com/mifoto.jpg" style="margin-bottom: 0;">
+                    </div>
+                </div>
+
+                <div class="section-divider-badge">
+                    <i class="fa-solid fa-address-card"></i> Datos Personales
+                </div>
+
+                <label class="pro-field-label" for="nombre">Nombre y Apellido Completo *</label>
+                <input type="text" id="nombre" class="pro-input" placeholder="Ej: Lic. Mariana Rivas / Carlos Pérez" required>
 
                 <div class="form-grid-2cols">
                     <div>
-                        <label style="font-size: 0.8rem; color: var(--text-muted);">Cédula / DNI</label>
-                        <input type="number" id="cedula" placeholder="Ej: 12345678">
+                        <label class="pro-field-label" for="cedula">Cédula / Documento de Identidad</label>
+                        <input type="text" id="cedula" class="pro-input" placeholder="Ej: V-18456789">
                     </div>
                     <div>
-                        <label style="font-size: 0.8rem; color: var(--text-muted);">Teléfono (con código país)</label>
-                       <input type="tel" id="telefono" placeholder="Ej: +584141234567" oninput="this.value = this.value.replace(/[^0-9+]/g, '')">
+                        <label class="pro-field-label" for="telefono">Teléfono WhatsApp (Con código país)</label>
+                        <input type="tel" id="telefono" class="pro-input" placeholder="Ej: +584141234567" oninput="this.value = this.value.replace(/[^0-9+]/g, '')">
                     </div>
                 </div>
 
                 <div class="form-grid-2cols">
                     <div>
-                        <label style="font-size: 0.8rem; color: var(--text-muted);">Fecha Nacimiento</label>
-                        <input type="date" id="fechaNacimiento">
+                        <label class="pro-field-label" for="fechaNacimiento">Fecha de Nacimiento</label>
+                        <input type="date" id="fechaNacimiento" class="pro-input">
                     </div>
                     <div>
-                        <label style="font-size: 0.8rem; color: var(--text-muted);">Género</label>
-                        <select id="genero">
-                            <option value="no_especificado">Prefiero no decir</option>
+                        <label class="pro-field-label" for="genero">Género</label>
+                        <select id="genero" class="pro-input">
+                            <option value="no_especificado">Prefiero no especificar</option>
                             <option value="masculino">Masculino</option>
                             <option value="femenino">Femenino</option>
                         </select>
                     </div>
                 </div>
 
-                <label style="font-size: 0.8rem; color: var(--text-muted);">Correo Electrónico (No editable)</label>
-                <input type="email" id="email" disabled style="background: rgba(255,255,255,0.05); color: #666; cursor: not-allowed;">
+                <label class="pro-field-label" for="email">Correo Electrónico Registrado (No editable)</label>
+                <input type="email" id="email" class="pro-input" disabled style="background: rgba(255,255,255,0.04); color: #64748b; cursor: not-allowed; margin-bottom: 0;">
+            </div>
 
-                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 20px;">
-                    <i class="fa-solid fa-floppy-disk"></i> Guardar Cambios
-                </button>
+            <!-- TARJETA 2: IDENTIDAD PROFESIONAL Y MARCA BLANCA (SOLO FISIOTERAPEUTAS) -->
+            <div id="doctorProfessionalSection" class="pro-card" style="display: none; margin-bottom: 24px; border-color: rgba(16, 185, 129, 0.3);">
+                <div class="section-divider-badge" style="background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.35); color: #34d399;">
+                    <i class="fa-solid fa-stethoscope"></i> Marca Blanca para Informes Médicos PDF
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 0; margin-bottom: 20px;">
+                    Estos datos, el logotipo de tu consultorio y tu firma digital aparecerán automáticamente en el encabezado y pie de todos los informes clínicos PDF que descargues para tus pacientes o médicos tratantes.
+                </p>
 
-            </form>
-        </div>
+                <div class="form-grid-2cols">
+                    <div>
+                        <label class="pro-field-label" for="clinicaNombre">Nombre de tu Consultorio o Clínica</label>
+                        <input type="text" id="clinicaNombre" class="pro-input" placeholder="Ej: Unidad de Rehabilitación FisioActiva">
+                    </div>
+                    <div>
+                        <label class="pro-field-label" for="especialidad">Especialidad / Título Profesional</label>
+                        <input type="text" id="especialidad" class="pro-input" placeholder="Ej: Lic. en Fisioterapia • Rehab. Traumatológica">
+                    </div>
+                </div>
 
+                <div class="form-grid-2cols">
+                    <div>
+                        <label class="pro-field-label" for="colegiatura">N° de Colegiatura / Registro MPPS</label>
+                        <input type="text" id="colegiatura" class="pro-input" placeholder="Ej: MPPS 45.812 • FVFT 1.209">
+                    </div>
+                    <div>
+                        <label class="pro-field-label" for="direccionClinica">Ciudad / Dirección del Consultorio</label>
+                        <input type="text" id="direccionClinica" class="pro-input" placeholder="Ej: Av. Bolívar, Torre Médica, Valencia">
+                    </div>
+                </div>
+
+                <!-- Subida de Logo Marca Blanca -->
+                <label class="pro-field-label">Logotipo de tu Consultorio (Opcional)</label>
+                <div class="brand-logo-box">
+                    <div id="clinicLogoPreview" class="clinic-logo-preview">
+                        <span>Sin Logo</span>
+                    </div>
+                    <div style="flex: 1; min-width: 200px;">
+                        <strong style="color: #f8fafc; font-size: 0.9rem; display: block; margin-bottom: 4px;">Personaliza tus Reportes PDF</strong>
+                        <span style="color: #94a3b8; font-size: 0.8rem; display: block; margin-bottom: 10px;">Sube el logo en PNG o JPG. Se ajustará con alta nitidez en la esquina superior izquierda de cada informe médico.</span>
+                        <input type="file" id="logoFileInput" accept="image/*" style="display: none;">
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button type="button" id="btnUploadLogo" class="btn" style="background: rgba(59, 130, 246, 0.18); border: 1px solid rgba(59, 130, 246, 0.4); color: #60a5fa; padding: 6px 14px; font-size: 0.8rem; border-radius: 8px;">
+                                <i class="fa-solid fa-upload"></i> Subir Logotipo
+                            </button>
+                            <button type="button" id="btnRemoveLogo" class="btn" style="background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); color: #f87171; padding: 6px 12px; font-size: 0.8rem; border-radius: 8px; display: none;">
+                                <i class="fa-solid fa-trash-can"></i> Quitar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lienzo Táctil de Firma Digital -->
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                    <label class="pro-field-label" style="margin-bottom: 0;">Firma Digital del Especialista</label>
+                    <button type="button" id="btnClearSignature" style="background: transparent; border: none; color: #f87171; font-size: 0.8rem; font-weight: 700; cursor: pointer; padding: 4px 8px;">
+                        <i class="fa-solid fa-eraser"></i> Borrar y repetir firma
+                    </button>
+                </div>
+
+                <div class="signature-pad-container">
+                    <canvas id="signatureCanvas"></canvas>
+                    <div class="signature-baseline">
+                        <span>FIRMA Y SELLO DEL ESPECIALISTA (Dibuja con el dedo o el mouse)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TARJETA 3: FICHA CLÍNICA DEL PACIENTE (SOLO PACIENTES) -->
+            <div id="patientClinicalSection" class="pro-card" style="display: none; margin-bottom: 24px;">
+                <div class="section-divider-badge" style="background: rgba(139, 92, 246, 0.15); border-color: rgba(139, 92, 246, 0.35); color: #c4b5fd;">
+                    <i class="fa-solid fa-notes-medical"></i> Antecedentes para tu Fisioterapeuta
+                </div>
+                <div class="form-grid-2cols">
+                    <div>
+                        <label class="pro-field-label" for="diagnosticoPaciente">Lesión o Motivo de Rehabilitación</label>
+                        <input type="text" id="diagnosticoPaciente" class="pro-input" placeholder="Ej: Tendinitis de hombro derecho">
+                    </div>
+                    <div>
+                        <label class="pro-field-label" for="contactoEmergencia">Contacto de Emergencia (Nombre y Tel.)</label>
+                        <input type="text" id="contactoEmergencia" class="pro-input" placeholder="Ej: María Pérez +584129876543">
+                    </div>
+                </div>
+            </div>
+
+            <!-- BOTÓN GUARDAR -->
+            <button type="submit" id="btnSaveProfile" class="btn-prescribe-hero" style="font-size: 1.02rem; padding: 15px 24px;">
+                <i class="fa-solid fa-floppy-disk"></i> Guardar Mi Perfil Clínico
+            </button>
+
+        </form>
     </div>
 
     <script type="module" src="./js/perfil.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/pwa-install.js" defer></script>
 </body>
 </html>
