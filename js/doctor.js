@@ -471,20 +471,29 @@ async function cargarHistorialGlobal() {
                 : "Hoy";
 
             const row = `<tr>
-                <td><strong>${name}</strong></td>
                 <td>
-                    <span style="background:rgba(59,130,246,0.15); color:#60a5fa; padding:3px 10px; border-radius:12px; font-size:0.8rem; font-weight:700;">${tipoLimpio}</span>
-                    <small style="display:block; color:var(--text-muted); font-size:0.72rem; margin-top:3px;"><i class="fa-solid fa-arrows-left-right"></i> Lado ${ladoStr}</small>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <div style="width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg, #3b82f6, #1d4ed8); color:white; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.85rem;">
+                            ${name.charAt(0).toUpperCase()}
+                        </div>
+                        <strong style="color:#ffffff;">${name}</strong>
+                    </div>
                 </td>
-                <td><strong style="color:#10b981; font-size:1.05rem;">${data.reps_realizadas}</strong> / ${data.reps_meta}</td>
-                <td><small style="color:var(--text-muted);">${fechaStr}</small></td>
                 <td>
-                    <button class="btn-action-pdf" onclick="generarPDF('${name}','${tipoLimpio} (${ladoStr})',${data.reps_realizadas}, ${data.reps_meta})" title="Descargar Reporte PDF">
-                        <i class="fa-solid fa-file-pdf"></i> PDF
-                    </button>
-                    <button class="btn-action-wa" onclick="enviarWhatsApp('${telefono}', '${name}', '${tipoLimpio}', ${data.reps_realizadas})" title="Enviar felicitación por WhatsApp">
-                        <i class="fa-brands fa-whatsapp"></i> WhatsApp
-                    </button>
+                    <span style="background:rgba(59,130,246,0.15); color:#60a5fa; border:1px solid rgba(59,130,246,0.3); padding:4px 12px; border-radius:20px; font-size:0.8rem; font-weight:700;">${tipoLimpio}</span>
+                    <small style="display:block; color:var(--text-muted); font-size:0.75rem; margin-top:4px;"><i class="fa-solid fa-arrows-left-right text-primary"></i> Lado ${ladoStr}</small>
+                </td>
+                <td><strong style="color:#10b981; font-size:1.1rem;">${data.reps_realizadas}</strong> <span style="color:#64748b;">/ ${data.reps_meta} reps</span></td>
+                <td><small style="color:var(--text-muted); font-weight:600;">${fechaStr}</small></td>
+                <td>
+                    <div style="display:flex; gap:8px;">
+                        <button class="pill-action-pdf" onclick="generarPDF('${name}','${tipoLimpio} (${ladoStr})',${data.reps_realizadas}, ${data.reps_meta})" title="Descargar Reporte PDF">
+                            <i class="fa-solid fa-file-pdf"></i> PDF
+                        </button>
+                        <button class="pill-action-wa" onclick="enviarWhatsApp('${telefono}', '${name}', '${tipoLimpio}', ${data.reps_realizadas})" title="Enviar felicitación por WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                        </button>
+                    </div>
                 </td>
             </tr>`;
             table.innerHTML += row;
@@ -562,6 +571,10 @@ auth.onAuthStateChanged(async (user) => {
             
             if (doctorNameHeader) {
                 doctorNameHeader.innerText = dataDr.nombre || "Fisioterapeuta";
+            }
+            const doctorChipName = document.getElementById('doctorChipName');
+            if (doctorChipName) {
+                doctorChipName.innerText = dataDr.nombre ? `Dr. ${dataDr.nombre}` : "Dr. Especialista";
             }
             if (dataDr.photoUrl) {
                 if (headerAvatar) headerAvatar.src = dataDr.photoUrl;

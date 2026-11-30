@@ -42,9 +42,11 @@ async function checkStatus(user) {
         }
     }
     
-    // Nombre en el saludo
+    // Nombre en el saludo y appbar
     const lblUserName = document.getElementById('userName');
     if (lblUserName) lblUserName.innerText = pacienteNombre;
+    const lblUserNameHeader = document.getElementById('userNameHeader');
+    if (lblUserNameHeader) lblUserNameHeader.innerText = pacienteNombre;
 
     // Buscar si tiene doctor (Aceptado o Pendiente)
     const q = query(

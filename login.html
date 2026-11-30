@@ -129,12 +129,29 @@
                     </div>
 
                     <div class="input-field-group">
-                        <label for="rol"><i class="fa-solid fa-id-badge"></i> Selecciona tu Perfil</label>
-                        <div class="input-wrapper">
-                            <select id="rol">
-                                <option value="paciente">🤕 Paciente en Rehabilitación</option>
-                                <option value="doctor">👨‍⚕️ Fisioterapeuta / Médico</option>
-                            </select>
+                        <label style="font-size: 0.82rem; color: #94a3b8; font-weight: 700; margin-bottom: 8px; display: block; text-transform: uppercase; letter-spacing: 0.5px;">
+                            <i class="fa-solid fa-id-badge text-primary"></i> Selecciona tu Perfil
+                        </label>
+                        
+                        <!-- Select nativo oculto para compatibilidad total con Firebase Auth -->
+                        <select id="rol" style="display: none;">
+                            <option value="paciente" selected>paciente</option>
+                            <option value="doctor">doctor</option>
+                        </select>
+
+                        <!-- Tarjetas visuales interactivas de rol -->
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 15px;">
+                            <div id="roleCardPaciente" class="role-select-card" onclick="seleccionarRolVisual('paciente')" style="background: rgba(59, 130, 246, 0.18); border: 2px solid #3b82f6; border-radius: 14px; padding: 14px 10px; text-align: center; cursor: pointer; transition: all 0.2s ease;">
+                                <div style="font-size: 1.8rem; color: #38bdf8; margin-bottom: 6px;"><i class="fa-solid fa-wheelchair"></i></div>
+                                <strong style="display: block; font-size: 0.92rem; color: white;">Soy Paciente</strong>
+                                <small style="color: #94a3b8; font-size: 0.72rem;">Rehabilitación con IA</small>
+                            </div>
+
+                            <div id="roleCardDoctor" class="role-select-card" onclick="seleccionarRolVisual('doctor')" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 14px 10px; text-align: center; cursor: pointer; transition: all 0.2s ease;">
+                                <div style="font-size: 1.8rem; color: #10b981; margin-bottom: 6px;"><i class="fa-solid fa-user-doctor"></i></div>
+                                <strong style="display: block; font-size: 0.92rem; color: white;">Fisioterapeuta</strong>
+                                <small style="color: #94a3b8; font-size: 0.72rem;">Supervisión médica</small>
+                            </div>
                         </div>
                     </div>
 
@@ -206,6 +223,34 @@
         window.toggleModoAuth = function(e) {
             if (e) e.preventDefault();
             window.cambiarModoAuth(!window.isRegisteringMode);
+        };
+
+        window.seleccionarRolVisual = function(rol) {
+            const cardPac = document.getElementById('roleCardPaciente');
+            const cardDoc = document.getElementById('roleCardDoctor');
+            const selectRol = document.getElementById('rol');
+
+            if (rol === 'paciente') {
+                if (cardPac) {
+                    cardPac.style.background = 'rgba(59, 130, 246, 0.18)';
+                    cardPac.style.border = '2px solid #3b82f6';
+                }
+                if (cardDoc) {
+                    cardDoc.style.background = 'rgba(30, 41, 59, 0.5)';
+                    cardDoc.style.border = '1px solid rgba(255, 255, 255, 0.08)';
+                }
+                if (selectRol) selectRol.value = 'paciente';
+            } else {
+                if (cardDoc) {
+                    cardDoc.style.background = 'rgba(16, 185, 129, 0.18)';
+                    cardDoc.style.border = '2px solid #10b981';
+                }
+                if (cardPac) {
+                    cardPac.style.background = 'rgba(30, 41, 59, 0.5)';
+                    cardPac.style.border = '1px solid rgba(255, 255, 255, 0.08)';
+                }
+                if (selectRol) selectRol.value = 'doctor';
+            }
         };
 
         // Leer parámetro ?mode=register de la URL
