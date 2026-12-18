@@ -1,0 +1,843 @@
+/* ==========================================================================
+   SIRA 4.0 — ENTERPRISE HEALTHTECH DESIGN SYSTEM (DUAL MODE: CLINICAL LIGHT & PRO DARK)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+:root,
+html[data-theme="light"] {
+    --s4-bg: #f4f7fb;
+    --s4-bg-subtle: #eaf0f8;
+    --s4-surface: #ffffff;
+    --s4-surface-2: #f8fafc;
+    --s4-surface-glass: rgba(255, 255, 255, 0.86);
+    --s4-sidebar-bg: #ffffff;
+    --s4-text: #0f172a;
+    --s4-text-2: #334155;
+    --s4-muted: #64748b;
+    --s4-border: #e2e8f0;
+    --s4-border-strong: #cbd5e1;
+
+    --s4-primary: #0284c7;
+    --s4-primary-bright: #0ea5e9;
+    --s4-primary-dark: #0369a1;
+    --s4-primary-soft: rgba(2, 132, 199, 0.1);
+
+    --s4-teal: #0d9488;
+    --s4-success: #059669;
+    --s4-success-soft: rgba(5, 150, 105, 0.12);
+    --s4-warning: #d97706;
+    --s4-warning-soft: rgba(217, 119, 6, 0.12);
+    --s4-danger: #dc2626;
+    --s4-danger-soft: rgba(220, 38, 38, 0.1);
+    --s4-purple: #7c3aed;
+
+    --s4-grad: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+    --s4-grad-hero: radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.14), transparent 45%),
+                    radial-gradient(circle at 85% 10%, rgba(13, 148, 136, 0.12), transparent 45%);
+    --s4-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+    --s4-shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+    --s4-shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.12);
+
+    /* Compatibilidad automática con clases heredadas */
+    --bg-main: #f4f7fb;
+    --bg-card: #ffffff;
+    --bg-hover: #f1f5f9;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --primary: #0284c7;
+    --primary-hover: #0369a1;
+    --success: #059669;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --border: #e2e8f0;
+    --shadow: 0 8px 24px -6px rgba(15, 23, 42, 0.07);
+}
+
+html[data-theme="dark"] {
+    --s4-bg: #060b14;
+    --s4-bg-subtle: #0b1322;
+    --s4-surface: #0f172a;
+    --s4-surface-2: #162033;
+    --s4-surface-glass: rgba(15, 23, 42, 0.85);
+    --s4-sidebar-bg: #0a101d;
+    --s4-text: #f8fafc;
+    --s4-text-2: #cbd5e1;
+    --s4-muted: #94a3b8;
+    --s4-border: rgba(255, 255, 255, 0.08);
+    --s4-border-strong: rgba(255, 255, 255, 0.15);
+
+    --s4-primary: #38bdf8;
+    --s4-primary-bright: #0ea5e9;
+    --s4-primary-dark: #0284c7;
+    --s4-primary-soft: rgba(56, 189, 248, 0.14);
+
+    --s4-teal: #2dd4bf;
+    --s4-success: #10b981;
+    --s4-success-soft: rgba(16, 185, 129, 0.16);
+    --s4-warning: #f59e0b;
+    --s4-warning-soft: rgba(245, 158, 11, 0.16);
+    --s4-danger: #ef4444;
+    --s4-danger-soft: rgba(239, 68, 68, 0.16);
+    --s4-purple: #a78bfa;
+
+    --s4-grad: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%);
+    --s4-grad-hero: radial-gradient(circle at 18% 15%, rgba(14, 165, 233, 0.2), transparent 48%),
+                    radial-gradient(circle at 82% 12%, rgba(16, 185, 129, 0.15), transparent 48%);
+    --s4-shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.35);
+    --s4-shadow-md: 0 14px 32px -8px rgba(0, 0, 0, 0.55);
+    --s4-shadow-lg: 0 28px 56px -12px rgba(0, 0, 0, 0.75);
+
+    --bg-main: #060b14;
+    --bg-card: #0f172a;
+    --bg-hover: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --primary: #0ea5e9;
+    --primary-hover: #0284c7;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --border: rgba(255, 255, 255, 0.09);
+    --shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.6);
+}
+
+/* ==========================================================================
+   1. BASE Y TIPOGRAFÍA
+   ========================================================================== */
+body {
+    background-color: var(--s4-bg) !important;
+    color: var(--s4-text) !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    margin: 0;
+}
+
+h1, h2, h3, h4, .s4-heading {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: var(--s4-text);
+    letter-spacing: -0.02em;
+}
+
+input, select, textarea, .pro-input {
+    background-color: var(--s4-surface-2) !important;
+    color: var(--s4-text) !important;
+    border: 1px solid var(--s4-border-strong) !important;
+    border-radius: 12px !important;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s ease;
+}
+
+input::placeholder, textarea::placeholder {
+    color: var(--s4-muted) !important;
+}
+
+input:focus, select:focus, textarea:focus, .pro-input:focus {
+    border-color: var(--s4-primary-bright) !important;
+    box-shadow: 0 0 0 3px var(--s4-primary-soft) !important;
+    background-color: var(--s4-surface) !important;
+}
+
+/* Botón Universal de Cambio de Tema */
+.s4-theme-btn {
+    background: var(--s4-surface-2);
+    border: 1px solid var(--s4-border-strong);
+    color: var(--s4-text-2);
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.2s ease;
+}
+
+.s4-theme-btn:hover {
+    border-color: var(--s4-primary);
+    color: var(--s4-primary);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   2. ARQUITECTURA SAAS WORKSPACE (SIDEBAR + TOPBAR + VIEWS)
+   ========================================================================== */
+.s4-app-shell {
+    display: grid;
+    grid-template-columns: 264px 1fr;
+    min-height: 100vh;
+    background: var(--s4-bg);
+}
+
+.s4-sidebar {
+    background: var(--s4-sidebar-bg);
+    border-right: 1px solid var(--s4-border);
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 900;
+}
+
+.s4-brand-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    padding: 4px 10px 18px 10px;
+    border-bottom: 1px solid var(--s4-border);
+    margin-bottom: 18px;
+}
+
+.s4-brand-link img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+.s4-brand-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.28rem;
+    font-weight: 800;
+    color: var(--s4-text);
+    line-height: 1.05;
+    display: block;
+}
+
+.s4-brand-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--s4-primary);
+}
+
+.s4-nav-group-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--s4-muted);
+    padding: 0 12px;
+    margin: 10px 0 8px 0;
+}
+
+.s4-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.s4-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--s4-text-2);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-align: left;
+}
+
+.s4-nav-item i {
+    width: 20px;
+    text-align: center;
+    font-size: 1rem;
+    color: var(--s4-muted);
+    transition: color 0.18s ease;
+}
+
+.s4-nav-item:hover {
+    background: var(--s4-surface-2);
+    color: var(--s4-text);
+}
+
+.s4-nav-item:hover i {
+    color: var(--s4-primary);
+}
+
+.s4-nav-item.active {
+    background: var(--s4-primary-soft);
+    color: var(--s4-primary);
+    border-color: rgba(14, 165, 233, 0.25);
+    font-weight: 700;
+}
+
+.s4-nav-item.active i {
+    color: var(--s4-primary);
+}
+
+.s4-sidebar-footer {
+    border-top: 1px solid var(--s4-border);
+    padding-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.s4-user-mini-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    background: var(--s4-surface-2);
+    border: 1px solid var(--s4-border);
+    text-decoration: none;
+    color: var(--s4-text);
+    transition: border-color 0.2s ease;
+}
+
+.s4-user-mini-card:hover {
+    border-color: var(--s4-primary);
+}
+
+.s4-user-mini-card img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--s4-primary);
+}
+
+/* Contenido Principal del Workspace */
+.s4-main-area {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.s4-topbar {
+    height: 68px;
+    background: var(--s4-surface-glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--s4-border);
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 800;
+}
+
+.s4-topbar-title {
+    display: flex;
+    flex-direction: column;
+}
+
+.s4-topbar-title h1 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin: 0;
+    color: var(--s4-text);
+}
+
+.s4-topbar-title span {
+    font-size: 0.78rem;
+    color: var(--s4-muted);
+}
+
+.s4-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.s4-content-wrap {
+    padding: 28px;
+    max-width: 1320px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Paneles de Vista por Pestañas */
+.s4-view-panel {
+    display: none;
+    animation: s4FadeIn 0.24s ease;
+}
+
+.s4-view-panel.active {
+    display: block;
+}
+
+@keyframes s4FadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Barra de Navegación Inferior Móvil (Estilo App Nativa) */
+.s4-mobile-dock {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 66px;
+    background: var(--s4-surface-glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--s4-border);
+    z-index: 950;
+    justify-content: space-around;
+    align-items: center;
+    padding: 0 8px;
+}
+
+.s4-dock-btn {
+    background: transparent;
+    border: none;
+    color: var(--s4-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.s4-dock-btn i {
+    font-size: 1.12rem;
+}
+
+.s4-dock-btn.active {
+    color: var(--s4-primary);
+}
+
+/* ==========================================================================
+   3. ADAPTACIÓN AUTOMÁTICA DE COMPONENTES EN MODO CLARO Y OSCURO
+   ========================================================================== */
+.pro-card, .card, .metric-card, .modern-exercise-card, .modern-doctor-card, .biblio-card {
+    background: var(--s4-surface) !important;
+    border: 1px solid var(--s4-border) !important;
+    box-shadow: var(--s4-shadow-sm) !important;
+    color: var(--s4-text) !important;
+}
+
+.pro-card:hover, .metric-card:hover, .modern-exercise-card:hover, .modern-doctor-card:hover, .biblio-card:hover {
+    border-color: var(--s4-primary-bright) !important;
+    box-shadow: var(--s4-shadow-md) !important;
+}
+
+.pro-card-title, .metric-value, .exercise-details-box h3, .modern-doctor-card h3, .biblio-card h3,
+.pick-card-title, .pro-chip-name, .assigned-doctor-name {
+    color: var(--s4-text) !important;
+}
+
+.pro-card-header {
+    border-bottom: 1px solid var(--s4-border) !important;
+}
+
+.pro-app-header {
+    background: var(--s4-surface-glass) !important;
+    border-bottom: 1px solid var(--s4-border) !important;
+}
+
+.pro-brand-title {
+    background: var(--s4-grad) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+.pro-doctor-chip, .btn-header-round {
+    background: var(--s4-surface-2) !important;
+    border-color: var(--s4-border-strong) !important;
+    color: var(--s4-text) !important;
+}
+
+.exercise-pick-card {
+    background: var(--s4-surface-2) !important;
+    border: 1px solid var(--s4-border-strong) !important;
+}
+
+.exercise-pick-card.active {
+    background: var(--s4-primary-soft) !important;
+    border-color: var(--s4-primary-bright) !important;
+}
+
+.side-segmented-switch {
+    background: var(--s4-surface-2) !important;
+    border-color: var(--s4-border-strong) !important;
+}
+
+.side-segmented-btn {
+    color: var(--s4-muted) !important;
+}
+
+.side-segmented-btn.active {
+    background: var(--s4-surface) !important;
+    color: var(--s4-primary) !important;
+    border: 1px solid var(--s4-primary-bright) !important;
+    box-shadow: var(--s4-shadow-sm) !important;
+}
+
+.btn-dose-chip {
+    background: var(--s4-surface-2) !important;
+    border-color: var(--s4-border-strong) !important;
+    color: var(--s4-text-2) !important;
+}
+
+.btn-dose-chip.active, .btn-dose-chip:hover {
+    background: var(--s4-primary) !important;
+    border-color: var(--s4-primary) !important;
+    color: #ffffff !important;
+}
+
+.btn-prescribe-hero {
+    background: var(--s4-grad) !important;
+    color: #ffffff !important;
+}
+
+.pro-table-wrapper {
+    border-color: var(--s4-border) !important;
+    background: var(--s4-surface) !important;
+}
+
+.pro-table th, table th {
+    background: var(--s4-surface-2) !important;
+    color: var(--s4-muted) !important;
+    border-bottom: 1px solid var(--s4-border) !important;
+}
+
+.pro-table td, table td {
+    color: var(--s4-text) !important;
+    border-bottom: 1px solid var(--s4-border) !important;
+}
+
+.pro-table td strong, table td strong {
+    color: var(--s4-text) !important;
+}
+
+.patient-item {
+    background: var(--s4-surface-2) !important;
+    border-color: var(--s4-border) !important;
+}
+
+.dropdown-content {
+    background: var(--s4-surface) !important;
+    border: 1px solid var(--s4-border-strong) !important;
+    box-shadow: var(--s4-shadow-lg) !important;
+}
+
+/* ==========================================================================
+   4. PORTADA COMERCIAL SAAS SIRA 4.0 (LANDING PAGE)
+   ========================================================================== */
+.s4-landing-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1200;
+    background: var(--s4-surface-glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--s4-border);
+}
+
+.s4-landing-nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    height: 74px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.s4-landing-links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.s4-landing-links a {
+    text-decoration: none;
+    color: var(--s4-text-2);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.s4-landing-links a:hover {
+    color: var(--s4-primary);
+}
+
+.s4-hero {
+    background-image: var(--s4-grad-hero);
+    padding: 68px 24px 80px 24px;
+    border-bottom: 1px solid var(--s4-border);
+}
+
+.s4-hero-grid {
+    max-width: 1260px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 52px;
+    align-items: center;
+}
+
+.s4-pill-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--s4-primary-soft);
+    border: 1px solid rgba(14, 165, 233, 0.28);
+    color: var(--s4-primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.s4-hero-h1 {
+    font-size: clamp(2.15rem, 4.2vw, 3.45rem);
+    font-weight: 800;
+    line-height: 1.12;
+    margin: 0 0 20px 0;
+    color: var(--s4-text);
+}
+
+.s4-grad-text {
+    background: var(--s4-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.s4-hero-lead {
+    font-size: 1.08rem;
+    line-height: 1.68;
+    color: var(--s4-muted);
+    margin: 0 0 30px 0;
+    max-width: 590px;
+}
+
+.s4-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 32px;
+}
+
+.s4-btn-primary {
+    background: var(--s4-grad);
+    color: #ffffff !important;
+    padding: 14px 26px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 0.96rem;
+    text-decoration: none;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 12px 26px -6px rgba(2, 132, 199, 0.45);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.s4-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px -6px rgba(2, 132, 199, 0.6);
+}
+
+.s4-btn-secondary {
+    background: var(--s4-surface);
+    color: var(--s4-text) !important;
+    border: 1px solid var(--s4-border-strong);
+    padding: 14px 24px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.s4-btn-secondary:hover {
+    border-color: var(--s4-primary);
+    color: var(--s4-primary) !important;
+    transform: translateY(-2px);
+}
+
+/* Tarjeta Showcase Clínica en Portada */
+.s4-showcase-window {
+    background: var(--s4-surface);
+    border: 1px solid var(--s4-border-strong);
+    border-radius: 24px;
+    box-shadow: var(--s4-shadow-lg);
+    overflow: hidden;
+}
+
+.s4-showcase-bar {
+    padding: 13px 18px;
+    background: var(--s4-surface-2);
+    border-bottom: 1px solid var(--s4-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--s4-muted);
+}
+
+.s4-section {
+    padding: 84px 24px;
+    max-width: 1260px;
+    margin: 0 auto;
+}
+
+.s4-section-alt {
+    background: var(--s4-bg-subtle);
+    border-top: 1px solid var(--s4-border);
+    border-bottom: 1px solid var(--s4-border);
+}
+
+.s4-section-head {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 48px auto;
+}
+
+.s4-section-head h2 {
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+    margin: 0 0 12px 0;
+}
+
+.s4-section-head p {
+    color: var(--s4-muted);
+    font-size: 1.02rem;
+    margin: 0;
+}
+
+/* Tarjetas Interactivas de Demo IA */
+.s4-demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+    gap: 20px;
+}
+
+.s4-demo-card {
+    background: var(--s4-surface);
+    border: 1px solid var(--s4-border);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--s4-shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    transition: all 0.25s ease;
+}
+
+.s4-demo-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--s4-primary-bright);
+    box-shadow: var(--s4-shadow-md);
+}
+
+/* Bento Grid Comercial */
+.s4-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.s4-bento-card {
+    background: var(--s4-surface);
+    border: 1px solid var(--s4-border);
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: var(--s4-shadow-sm);
+}
+
+.s4-bento-wide {
+    grid-column: span 2;
+}
+
+/* Planes y Precios SaaS */
+.s4-pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.s4-price-card {
+    background: var(--s4-surface);
+    border: 1px solid var(--s4-border);
+    border-radius: 24px;
+    padding: 32px 28px;
+    box-shadow: var(--s4-shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+.s4-price-card.featured {
+    border: 2px solid var(--s4-primary-bright);
+    box-shadow: var(--s4-shadow-lg);
+}
+
+.s4-price-amount {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 2.7rem;
+    font-weight: 800;
+    color: var(--s4-text);
+    line-height: 1;
+}
+
+/* Responsividad de Arquitectura SaaS */
+@media (max-width: 960px) {
+    .s4-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+    .s4-bento-grid {
+        grid-template-columns: 1fr;
+    }
+    .s4-bento-wide {
+        grid-column: span 1;
+    }
+    .s4-landing-links {
+        display: none;
+    }
+}
+
+@media (max-width: 860px) {
+    .s4-app-shell {
+        grid-template-columns: 1fr;
+    }
+    .s4-sidebar {
+        display: none;
+    }
+    .s4-mobile-dock {
+        display: flex;
+    }
+    .s4-content-wrap {
+        padding: 18px 16px 90px 16px;
+    }
+    .s4-topbar {
+        padding: 0 16px;
+    }
+}

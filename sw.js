@@ -1,5 +1,5 @@
 // sw.js - Service Worker de SIRA PWA
-const CACHE_NAME = 'sira-pwa-v1.3';
+const CACHE_NAME = 'sira-pwa-v4.0';
 
 const STATIC_ASSETS = [
     './',
@@ -12,6 +12,8 @@ const STATIC_ASSETS = [
     './monitor.html',
     './perfil.html',
     './css/styles.css',
+    './css/sira-v4.css',
+    './js/theme.js',
     './manifest.json',
     './icons/icon-192.png',
     './icons/icon-512.png',

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SIRA - Biblioteca y Guía Biomecánica</title>
+    <script src="js/theme.js"></script>
 
     <!-- Metadatos PWA para Móvil (Android & iOS) -->
     <link rel="manifest" href="manifest.json">
@@ -16,8 +17,16 @@
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/sira-v4.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        html[data-theme="light"] .biblio-card-thumb { background: linear-gradient(135deg, #e0f2fe 0%, #f1f5f9 100%) !important; }
+        html[data-theme="light"] .modal-content { background: #ffffff !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+        html[data-theme="light"] .modal-header { background: #f8fafc !important; }
+        html[data-theme="light"] .modal-header h3, html[data-theme="light"] .biblio-hero h1 { color: #0f172a !important; }
+        html[data-theme="light"] .angle-meter-card, html[data-theme="light"] .step-box { background: #f8fafc !important; border-color: #e2e8f0 !important; }
+        html[data-theme="light"] .biblio-search-bar input { color: #0f172a !important; }
+        html[data-theme="light"] .biblio-nav { background: rgba(255,255,255,0.9) !important; border-bottom: 1px solid #e2e8f0 !important; }
         /* Estilos Ultra-Avanzados de la Biblioteca */
         .biblio-hero {
             text-align: center;
@@ -298,12 +307,15 @@
             <span style="font-weight: 800; font-size: 1.3rem; background: var(--grad-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">SIRA</span>
         </a>
 
-        <div class="biblio-nav-actions">
-            <a href="index.html" class="btn" style="background: transparent; border: 1px solid var(--border); color: var(--text-muted); font-size: 0.88rem;">
+        <div class="biblio-nav-actions" style="display:flex; align-items:center; gap:8px;">
+            <button type="button" class="s4-theme-btn" data-theme-toggle onclick="toggleSiraTheme()">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <a href="index.html" class="s4-theme-btn" style="text-decoration:none;">
                 <i class="fa-solid fa-house"></i> Inicio
             </a>
-            <a href="login.html" class="btn-primary" style="font-size: 0.88rem; padding: 8px 16px;">
-                <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión
+            <a href="login.html" class="s4-btn-primary" style="font-size: 0.85rem; padding: 8px 16px; border-radius: 10px;">
+                <i class="fa-solid fa-right-to-bracket"></i> Acceder
             </a>
         </div>
     </header>
@@ -495,8 +507,8 @@
 
                 <div class="promo-monitor-box">
                     <p><i class="fa-solid fa-camera"></i> <strong>¿Quieres que la IA supervise este ejercicio en vivo?</strong></p>
-                    <a href="login.html" class="btn-primary" style="font-size: 0.88rem; padding: 10px 18px;">
-                        <i class="fa-solid fa-play"></i> Iniciar Sesión para Monitorear
+                    <a href="monitor.html?demo=true&tipo=flexion_codo&meta=5" class="s4-btn-primary" style="font-size: 0.88rem; padding: 10px 18px;">
+                        <i class="fa-solid fa-play"></i> Probar Flexión de Codo con IA
                     </a>
                 </div>
 
@@ -568,9 +580,9 @@
                 </div>
 
                 <div class="promo-monitor-box">
-                    <p><i class="fa-solid fa-camera"></i> <strong>¿Tienes esta rutina prescrita por tu fisioterapeuta?</strong></p>
-                    <a href="login.html" class="btn-primary" style="font-size: 0.88rem; padding: 10px 18px;">
-                        <i class="fa-solid fa-play"></i> Iniciar Sesión para Monitorear
+                    <p><i class="fa-solid fa-camera"></i> <strong>¿Deseas probar la abducción lateral con visión IA?</strong></p>
+                    <a href="monitor.html?demo=true&tipo=elevacion_lateral&meta=5" class="s4-btn-primary" style="font-size: 0.88rem; padding: 10px 18px;">
+                        <i class="fa-solid fa-play"></i> Probar Elevación Lateral con IA
                     </a>
                 </div>
 
@@ -630,7 +642,7 @@
 
                 <div class="promo-monitor-box">
                     <p><i class="fa-solid fa-camera"></i> <strong>¿Deseas probar la sentadilla con detección de MediaPipe?</strong></p>
-                    <a href="monitor.html?tipo=sentadilla&meta=5" class="btn-primary" style="font-size: 0.88rem; padding: 10px 18px;">
+                    <a href="monitor.html?demo=true&tipo=sentadilla&meta=5" class="s4-btn-primary" style="font-size: 0.88rem; padding: 10px 18px;">
                         <i class="fa-solid fa-play"></i> Probar Sentadilla con IA
                     </a>
                 </div>
@@ -691,7 +703,7 @@
 
                 <div class="promo-monitor-box">
                     <p><i class="fa-solid fa-camera"></i> <strong>¿Deseas probar la elevación frontal con detección de MediaPipe?</strong></p>
-                    <a href="monitor.html?tipo=elevacion_frontal&meta=5" class="btn-primary" style="font-size: 0.88rem; padding: 10px 18px;">
+                    <a href="monitor.html?demo=true&tipo=elevacion_frontal&meta=5" class="s4-btn-primary" style="font-size: 0.88rem; padding: 10px 18px;">
                         <i class="fa-solid fa-play"></i> Probar Elevación Frontal con IA
                     </a>
                 </div>

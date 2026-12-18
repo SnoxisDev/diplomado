@@ -3,230 +3,267 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIRA - Panel de Administración</title>
+    <title>SIRA HealthTech — Centro de Gobernanza y Administración</title>
+
+    <!-- Motor de Tema Dual -->
+    <script src="js/theme.js"></script>
+
+    <!-- Metadatos PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0284c7">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/sira-v4.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
-    <!-- Encabezado Superior -->
-    <div class="header">
-        
-        <div style="display: flex; align-items: center; gap: 10px;">
-            <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 800; font-size: 0.95rem; box-shadow: 0 0 12px rgba(245, 158, 11, 0.4);">
-                AD
-            </div>
-            <span style="font-weight: 700; font-size: 0.95rem; color: white; display: none;" class="desktop-only-text">Administración</span>
-        </div>
+    <div class="s4-app-shell">
 
-        <div class="logo-center">
-            <a href="index.html" title="Página Principal SIRA">
-                <img src="img/logo-sira.png.png" alt="SIRA" class="logo-nav">
-            </a>
-        </div>
-
-        <div class="toolbar-right">
-            <button id="logoutBtn" class="icon-btn logout-color" title="Cerrar Sesión">
-                <i class="fa-solid fa-power-off"></i>
-            </button>
-        </div>
-
-    </div>
-
-    <div class="container">
-        
-        <!-- Banner de Bienvenida del Administrador -->
-        <div class="dashboard-hero-banner">
-            <div class="hero-user-info">
-                <div class="hero-avatar-large" style="background: rgba(245, 158, 11, 0.15); border-color: var(--warning); color: var(--warning);">
-                    <i class="fa-solid fa-shield-halved"></i>
-                </div>
-                <div class="hero-welcome-text">
-                    <h2>Panel de Control y Auditoría 🛡️</h2>
-                    <p>Monitoreo global de usuarios, rutinas terapéuticas y trazabilidad inmutable del sistema.</p>
-                </div>
-            </div>
+        <!-- SIDEBAR ADMINISTRACIÓN -->
+        <aside class="s4-sidebar">
             <div>
-                <span class="hero-status-pill" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3);">
-                    <i class="fa-solid fa-crown"></i> Administrador Maestro
-                </span>
-            </div>
-        </div>
-
-        <!-- Métricas Rápidas -->
-        <div class="quick-stats-grid">
-            <div class="metric-card">
-                <div class="metric-icon-box metric-icon-blue">
-                    <i class="fa-solid fa-users"></i>
-                </div>
-                <div class="metric-content">
-                    <span class="metric-label">Total Usuarios</span>
-                    <span class="metric-value" id="stat-total-usuarios">0</span>
-                </div>
-            </div>
-
-            <div class="metric-card">
-                <div class="metric-icon-box metric-icon-purple">
-                    <i class="fa-solid fa-user-injured"></i>
-                </div>
-                <div class="metric-content">
-                    <span class="metric-label">Pacientes</span>
-                    <span class="metric-value" id="stat-pacientes">0</span>
-                </div>
-            </div>
-
-            <div class="metric-card">
-                <div class="metric-icon-box metric-icon-orange">
-                    <i class="fa-solid fa-user-doctor"></i>
-                </div>
-                <div class="metric-content">
-                    <span class="metric-label">Fisioterapeutas</span>
-                    <span class="metric-value" id="stat-doctores">0</span>
-                </div>
-            </div>
-
-            <div class="metric-card">
-                <div class="metric-icon-box metric-icon-green">
-                    <i class="fa-solid fa-check-double"></i>
-                </div>
-                <div class="metric-content">
-                    <span class="metric-label">Rutinas Concluidas</span>
-                    <span class="metric-value" id="stat-rutinas">0</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Gráficos de Gestión -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 25px;">
-            <div class="card" style="margin-bottom: 0;">
-                <h3 style="margin-top: 0; text-align: center; color: var(--text-main); font-size: 1.05rem;">
-                    <i class="fa-solid fa-chart-pie text-primary"></i> Distribución de Usuarios
-                </h3>
-                <div style="height: 240px; position: relative;">
-                    <canvas id="usersChart"></canvas>
-                </div>
-            </div>
-
-            <div class="card" style="margin-bottom: 0;">
-                <h3 style="margin-top: 0; text-align: center; color: var(--text-main); font-size: 1.05rem;">
-                    <i class="fa-solid fa-chart-bar text-warning"></i> Estado de Rutinas
-                </h3>
-                <div style="height: 240px; position: relative;">
-                    <canvas id="routinesChart"></canvas>
-                </div>
-            </div>
-        </div>
-
-        <!-- Tablas de Gestión y Auditoría -->
-        <div style="display: flex; flex-direction: column; gap: 25px;">
-            
-            <!-- 1. Usuarios Registrados -->
-            <div class="card">
-                <div style="border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 15px;">
-                    <h3 style="margin: 0; font-size: 1.15rem; color: var(--primary); display: flex; align-items: center; gap: 8px;">
-                        <i class="fa-solid fa-users-gear"></i> Gestión y Control de Usuarios
-                    </h3>
-                </div>
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Usuario</th>
-                                <th>Rol del Sistema</th>
-                                <th>Acciones de Gobernanza</th>
-                            </tr>
-                        </thead>
-                        <tbody id="adminUsersTable">
-                            <tr><td colspan="3" style="text-align:center; padding: 20px; color: var(--text-muted);">Cargando usuarios...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-
-            <!-- 2. Bitácora de Auditoría -->
-            <div class="card">
-                <div style="border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 15px;">
-                    <h3 style="margin: 0; font-size: 1.15rem; color: var(--warning); display: flex; align-items: center; gap: 8px;">
-                        <i class="fa-solid fa-clipboard-list"></i> Bitácora de Eventos y Trazabilidad
-                    </h3>
-                </div>
-                
-                <!-- Filtros de fecha con estilo responsivo -->
-                <div class="form-grid-2cols" style="background: rgba(15, 23, 42, 0.6); padding: 16px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 15px; align-items: flex-end;">
+                <a href="index.html" class="s4-brand-link">
+                    <img src="img/logo-sira.png.png" alt="SIRA">
                     <div>
-                        <label style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Desde:</label>
-                        <input type="date" id="filtro-fecha-inicio" style="margin-bottom: 0;">
+                        <span class="s4-brand-name">SIRA</span>
+                        <span class="s4-brand-tag">Gobernanza Admin</span>
                     </div>
-                    <div>
-                        <label style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Hasta:</label>
-                        <input type="date" id="filtro-fecha-fin" style="margin-bottom: 0;">
-                    </div>
-                    <div style="grid-column: 1 / -1; display: flex; gap: 10px; margin-top: 10px;">
-                        <button id="btn-filtrar-bitacora" class="btn-primary" style="flex: 1; padding: 10px;">
-                            <i class="fa-solid fa-magnifying-glass"></i> Filtrar Eventos
-                        </button>
-                        <button id="btn-limpiar-filtro" class="btn" style="background: transparent; border: 1px solid var(--danger); color: var(--danger); padding: 10px 20px;">
-                            <i class="fa-solid fa-eraser"></i> Limpiar
-                        </button>
-                    </div>
-                </div>
+                </a>
 
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Fecha y Hora</th>
-                                <th>Acción Registrada</th>
-                                <th>Detalle Técnico</th>
-                            </tr>
-                        </thead>
-                        <tbody id="bitacoraTable">
-                            <tr><td colspan="3" style="text-align:center; padding: 20px; color: var(--text-muted);">Cargando bitácora...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
+                <div class="s4-nav-group-label">Administración</div>
+                <nav class="s4-nav-list">
+                    <button type="button" class="s4-nav-item active" data-s4-nav="view-adm-resumen" onclick="switchSiraView('view-adm-resumen')">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Analítica Global</span>
+                    </button>
+                    <button type="button" class="s4-nav-item" data-s4-nav="view-adm-usuarios" onclick="switchSiraView('view-adm-usuarios')">
+                        <i class="fa-solid fa-users-gear"></i>
+                        <span>Control de Usuarios</span>
+                    </button>
+                    <button type="button" class="s4-nav-item" data-s4-nav="view-adm-auditoria" onclick="switchSiraView('view-adm-auditoria')">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Bitácora y Rutinas</span>
+                    </button>
+                </nav>
+
+                <div class="s4-nav-group-label" style="margin-top: 20px;">Accesos</div>
+                <nav class="s4-nav-list">
+                    <a href="index.html" class="s4-nav-item">
+                        <i class="fa-solid fa-globe"></i>
+                        <span>Ver Portada Pública</span>
+                    </a>
+                    <a href="biblioteca.html" class="s4-nav-item">
+                        <i class="fa-solid fa-book-medical"></i>
+                        <span>Catálogo IA</span>
+                    </a>
+                </nav>
             </div>
 
-            <!-- 3. Control Global de Rutinas -->
-            <div class="card">
-                <div style="border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 15px;">
-                    <h3 style="margin: 0; font-size: 1.15rem; color: #10b981; display: flex; align-items: center; gap: 8px;">
-                        <i class="fa-solid fa-globe"></i> Control y Monitoreo Global de Rutinas
-                    </h3>
-                </div>
-                
-                <div style="display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;">
-                    <button onclick="filtrarEstadoGlobal('todas')" class="btn" style="background: #334155; color: white; font-size: 0.82rem; flex: 1;">Todas</button>
-                    <button onclick="filtrarEstadoGlobal('pendiente')" class="btn" style="background: var(--warning); color: black; font-size: 0.82rem; flex: 1;">Solo Pendientes</button>
-                    <button onclick="filtrarEstadoGlobal('completado')" class="btn" style="background: var(--success); color: white; font-size: 0.82rem; flex: 1;">Solo Completadas</button>
-                </div>
-
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Paciente</th>
-                                <th>Fisioterapeuta</th>
-                                <th>Ejercicio</th>
-                                <th>Estado</th>
-                                <th>Progreso</th>
-                            </tr>
-                        </thead>
-                        <tbody id="globalAssignmentsTable">
-                            <tr><td colspan="5" style="text-align:center; padding: 20px; color: var(--text-muted);">Cargando rutinas del sistema...</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-                
-                <div id="paginacionRutinas" style="display: flex; justify-content: center; gap: 8px; margin-top: 20px;"></div>
+            <div class="s4-sidebar-footer">
+                <button type="button" class="s4-theme-btn" data-theme-toggle onclick="toggleSiraTheme()" style="width: 100%; justify-content: center;">
+                    <i class="fa-solid fa-moon"></i>
+                    <span class="theme-btn-label">Cambiar Tema</span>
+                </button>
             </div>
+        </aside>
 
+        <!-- ÁREA PRINCIPAL -->
+        <div class="s4-main-area">
+            <header class="s4-topbar">
+                <div class="s4-topbar-title">
+                    <h1>Centro de Gobernanza y Auditoría 🛡️</h1>
+                    <span>Supervisión maestra de cuentas, trazabilidad y actividad biomecánica</span>
+                </div>
+
+                <div class="s4-topbar-actions">
+                    <button type="button" class="s4-theme-btn" data-theme-toggle onclick="toggleSiraTheme()">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <button id="logoutBtn" class="btn-header-round logout-danger" title="Cerrar Sesión">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="s4-content-wrap">
+
+                <!-- KPIs Globales -->
+                <div class="quick-stats-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon-box metric-icon-blue"><i class="fa-solid fa-users"></i></div>
+                        <div class="metric-content">
+                            <span class="metric-label">Total Usuarios</span>
+                            <span class="metric-value" id="stat-total-usuarios">0</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon-box metric-icon-purple"><i class="fa-solid fa-user-injured"></i></div>
+                        <div class="metric-content">
+                            <span class="metric-label">Pacientes</span>
+                            <span class="metric-value" id="stat-pacientes">0</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon-box metric-icon-orange"><i class="fa-solid fa-user-doctor"></i></div>
+                        <div class="metric-content">
+                            <span class="metric-label">Fisioterapeutas</span>
+                            <span class="metric-value" id="stat-doctores">0</span>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon-box metric-icon-green"><i class="fa-solid fa-check-double"></i></div>
+                        <div class="metric-content">
+                            <span class="metric-label">Rutinas Concluidas</span>
+                            <span class="metric-value" id="stat-rutinas">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VISTA 1: ANALÍTICA -->
+                <section id="view-adm-resumen" class="s4-view-panel active">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 22px;">
+                        <div class="pro-card">
+                            <div class="pro-card-header">
+                                <h3 class="pro-card-title"><i class="fa-solid fa-chart-pie" style="color:var(--s4-primary);"></i> Distribución de Usuarios</h3>
+                            </div>
+                            <div style="height: 260px; position: relative;">
+                                <canvas id="usersChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="pro-card">
+                            <div class="pro-card-header">
+                                <h3 class="pro-card-title"><i class="fa-solid fa-chart-bar" style="color:var(--s4-warning);"></i> Estado Global de Rutinas</h3>
+                            </div>
+                            <div style="height: 260px; position: relative;">
+                                <canvas id="routinesChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VISTA 2: GESTIÓN DE USUARIOS -->
+                <section id="view-adm-usuarios" class="s4-view-panel">
+                    <div class="pro-card">
+                        <div class="pro-card-header">
+                            <h3 class="pro-card-title"><i class="fa-solid fa-users-gear" style="color:var(--s4-primary);"></i> Gestión y Gobernanza de Cuentas</h3>
+                        </div>
+                        <div class="pro-table-wrapper">
+                            <table class="pro-table">
+                                <thead>
+                                    <tr>
+                                        <th>Usuario</th>
+                                        <th>Rol del Sistema</th>
+                                        <th>Acciones de Gobernanza</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminUsersTable">
+                                    <tr><td colspan="3" style="text-align:center; padding: 24px; color: var(--s4-muted);">Cargando usuarios...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- VISTA 3: BITÁCORA Y MONITOREO DE RUTINAS -->
+                <section id="view-adm-auditoria" class="s4-view-panel">
+                    <div class="pro-card" style="margin-bottom: 24px;">
+                        <div class="pro-card-header">
+                            <h3 class="pro-card-title"><i class="fa-solid fa-clipboard-list" style="color:var(--s4-warning);"></i> Bitácora Inmutable de Eventos</h3>
+                        </div>
+
+                        <div class="form-grid-2cols" style="background: var(--s4-surface-2); padding: 16px; border-radius: 14px; border: 1px solid var(--s4-border); margin-bottom: 18px; align-items: flex-end;">
+                            <div>
+                                <label style="font-size: 0.78rem; font-weight:700; color: var(--s4-muted); display: block; margin-bottom: 4px;">Desde:</label>
+                                <input type="date" id="filtro-fecha-inicio" style="margin-bottom: 0;">
+                            </div>
+                            <div>
+                                <label style="font-size: 0.78rem; font-weight:700; color: var(--s4-muted); display: block; margin-bottom: 4px;">Hasta:</label>
+                                <input type="date" id="filtro-fecha-fin" style="margin-bottom: 0;">
+                            </div>
+                            <div style="grid-column: 1 / -1; display: flex; gap: 10px; margin-top: 6px;">
+                                <button id="btn-filtrar-bitacora" class="s4-btn-primary" style="flex: 1; justify-content: center; padding: 10px;">
+                                    <i class="fa-solid fa-magnifying-glass"></i> Filtrar Eventos
+                                </button>
+                                <button id="btn-limpiar-filtro" class="s4-btn-secondary" style="padding: 10px 20px;">
+                                    <i class="fa-solid fa-eraser"></i> Limpiar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="pro-table-wrapper">
+                            <table class="pro-table">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha y Hora</th>
+                                        <th>Acción Registrada</th>
+                                        <th>Detalle Técnico</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bitacoraTable">
+                                    <tr><td colspan="3" style="text-align:center; padding: 24px; color: var(--s4-muted);">Cargando bitácora...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="pro-card">
+                        <div class="pro-card-header" style="flex-wrap: wrap; gap: 10px;">
+                            <h3 class="pro-card-title"><i class="fa-solid fa-globe" style="color:var(--s4-success);"></i> Monitoreo Global de Rutinas</h3>
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                <button onclick="filtrarEstadoGlobal('todas')" class="s4-theme-btn">Todas</button>
+                                <button onclick="filtrarEstadoGlobal('pendiente')" class="s4-theme-btn" style="color:var(--s4-warning);">Pendientes</button>
+                                <button onclick="filtrarEstadoGlobal('completado')" class="s4-theme-btn" style="color:var(--s4-success);">Completadas</button>
+                            </div>
+                        </div>
+
+                        <div class="pro-table-wrapper">
+                            <table class="pro-table">
+                                <thead>
+                                    <tr>
+                                        <th>Paciente</th>
+                                        <th>Fisioterapeuta</th>
+                                        <th>Ejercicio</th>
+                                        <th>Estado</th>
+                                        <th>Progreso</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="globalAssignmentsTable">
+                                    <tr><td colspan="5" style="text-align:center; padding: 24px; color: var(--s4-muted);">Cargando rutinas...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div id="paginacionRutinas" style="display: flex; justify-content: center; gap: 8px; margin-top: 20px;"></div>
+                    </div>
+                </section>
+
+            </div>
         </div>
-
     </div>
+
+    <!-- BARRA INFERIOR MÓVIL ADMIN -->
+    <nav class="s4-mobile-dock">
+        <button type="button" class="s4-dock-btn active" data-s4-nav="view-adm-resumen" onclick="switchSiraView('view-adm-resumen')">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Analítica</span>
+        </button>
+        <button type="button" class="s4-dock-btn" data-s4-nav="view-adm-usuarios" onclick="switchSiraView('view-adm-usuarios')">
+            <i class="fa-solid fa-users-gear"></i>
+            <span>Usuarios</span>
+        </button>
+        <button type="button" class="s4-dock-btn" data-s4-nav="view-adm-auditoria" onclick="switchSiraView('view-adm-auditoria')">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Auditoría</span>
+        </button>
+    </nav>
 
     <script type="module" src="js/admin.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/pwa-install.js" defer></script>
 </body>
 </html>

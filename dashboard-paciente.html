@@ -3,320 +3,302 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIRA - Mi Rehabilitación y Terapias</title>
+    <title>SIRA HealthTech — Mi Portal de Rehabilitación</title>
 
-    <!-- Metadatos PWA para Móvil (Android & iOS) -->
+    <!-- Motor de Tema Dual -->
+    <script src="js/theme.js"></script>
+
+    <!-- Metadatos PWA -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0b1120">
+    <meta name="theme-color" content="#0284c7">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="SIRA">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/sira-v4.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* Estilos Ultra-Intuitivos y Amigables para Pacientes */
-        .patient-hero-card {
-            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.95) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 20px;
-            padding: 26px 28px;
-            margin-bottom: 25px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
-        }
-
-        .weekly-streak-card {
-            background: rgba(15, 23, 42, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 16px;
-            padding: 16px 20px;
-            margin-bottom: 25px;
+        .s4-streak-banner {
+            background: var(--s4-surface);
+            border: 1px solid var(--s4-border);
+            border-radius: 18px;
+            padding: 18px 22px;
+            margin-bottom: 22px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 16px;
+            box-shadow: var(--s4-shadow-sm);
         }
-
         .streak-days-row {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
-
         .streak-day-pill {
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
-            background: rgba(30, 41, 59, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            color: #94a3b8;
-            font-size: 0.78rem;
+            background: var(--s4-surface-2);
+            border: 1px solid var(--s4-border-strong);
+            color: var(--s4-muted);
+            font-size: 0.76rem;
             font-weight: 700;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.2s ease;
         }
-
         .streak-day-pill.done {
-            background: rgba(16, 185, 129, 0.2);
-            border-color: #10b981;
-            color: #34d399;
-            box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+            background: var(--s4-success-soft);
+            border-color: var(--s4-success);
+            color: var(--s4-success);
         }
-
         .streak-day-pill.today {
-            border-color: #3b82f6;
-            color: white;
-            background: rgba(59, 130, 246, 0.25);
-            box-shadow: 0 0 12px rgba(59, 130, 246, 0.4);
-        }
-
-        .hero-start-box {
-            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(5, 150, 105, 0.25) 100%);
-            border: 1px solid rgba(16, 185, 129, 0.4);
-            border-radius: 18px;
-            padding: 22px 26px;
-            margin-bottom: 25px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.2);
-        }
-
-        .btn-pulse-therapy {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            color: white;
-            border: none;
-            padding: 13px 28px;
-            border-radius: 12px;
-            font-size: 1rem;
+            background: var(--s4-primary-soft);
+            border-color: var(--s4-primary);
+            color: var(--s4-primary);
             font-weight: 800;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
-            transition: all 0.25s ease;
-            text-decoration: none;
-        }
-
-        .btn-pulse-therapy:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 28px rgba(16, 185, 129, 0.7);
-        }
-
-        @media (max-width: 768px) {
-            .patient-hero-card, .hero-start-box, .weekly-streak-card {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .btn-pulse-therapy {
-                width: 100%;
-                justify-content: center;
-            }
         }
     </style>
 </head>
-<body style="background-color: #0b1120; min-height: 100vh;">
+<body>
 
-    <!-- =========================================
-         APP BAR SUPERIOR MODERNA (PORTAL PACIENTE)
-         ========================================= -->
-    <header class="pro-app-header">
-        
-        <a href="index.html" class="pro-brand-group" title="Ir al Inicio">
-            <img src="img/logo-sira.png.png" alt="SIRA" class="pro-brand-logo">
-            <div class="pro-brand-text">
-                <span class="pro-brand-title">SIRA</span>
-                <span class="pro-brand-sub"><i class="fa-solid fa-heart-pulse"></i> Mi Rehabilitación</span>
+    <div class="s4-app-shell">
+
+        <!-- SIDEBAR DESKTOP -->
+        <aside class="s4-sidebar">
+            <div>
+                <a href="index.html" class="s4-brand-link">
+                    <img src="img/logo-sira.png.png" alt="SIRA">
+                    <div>
+                        <span class="s4-brand-name">SIRA</span>
+                        <span class="s4-brand-tag">Portal Paciente</span>
+                    </div>
+                </a>
+
+                <div class="s4-nav-group-label">Mi Recuperación</div>
+                <nav class="s4-nav-list">
+                    <button type="button" class="s4-nav-item active" data-s4-nav="view-pac-rutinas" onclick="switchSiraView('view-pac-rutinas')">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                        <span>Mis Terapias de Hoy</span>
+                    </button>
+                    <a href="monitor.html?demo=true&tipo=flexion_codo&meta=5" class="s4-nav-item">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>Práctica Libre con IA</span>
+                    </a>
+                    <a href="biblioteca.html" class="s4-nav-item">
+                        <i class="fa-solid fa-book-medical"></i>
+                        <span>Tutoriales y Posturas</span>
+                    </a>
+                </nav>
+
+                <div class="s4-nav-group-label" style="margin-top: 20px;">Mi Cuenta</div>
+                <nav class="s4-nav-list">
+                    <a href="perfil.html" class="s4-nav-item">
+                        <i class="fa-solid fa-user-pen"></i>
+                        <span>Mi Ficha Médica</span>
+                    </a>
+                </nav>
             </div>
-        </a>
 
-        <div class="pro-header-actions">
-            
-            <!-- Notificaciones del Paciente -->
-            <div class="notification-wrapper">
-                <button id="bellBtn" class="btn-header-round" title="Mis Notificaciones">
-                    <i class="fa-regular fa-bell"></i>
-                    <span id="notificationBadge" class="badge-dot" style="display:none;"></span>
+            <div class="s4-sidebar-footer">
+                <button type="button" class="s4-theme-btn" data-theme-toggle onclick="toggleSiraTheme()" style="width: 100%; justify-content: center;">
+                    <i class="fa-solid fa-moon"></i>
+                    <span class="theme-btn-label">Cambiar Tema</span>
                 </button>
-                
-                <div id="dropdownMenu" class="dropdown-content">
-                    <div id="requestsList">
-                        <div style="padding:15px; text-align:center; color:var(--text-muted); font-size:0.88rem;">
-                            No tienes notificaciones nuevas
+
+                <a href="perfil.html" class="s4-user-mini-card" title="Editar Mi Ficha">
+                    <img src="https://ui-avatars.com/api/?name=Pa&background=059669&color=fff" alt="Perfil" id="headerAvatar">
+                    <div style="min-width: 0; flex: 1;">
+                        <strong id="userNameHeader" style="font-size: 0.84rem; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Paciente</strong>
+                        <span style="font-size: 0.7rem; color: var(--s4-primary); font-weight: 700;">● Portal Activo</span>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <!-- ÁREA PRINCIPAL -->
+        <div class="s4-main-area">
+
+            <!-- TOPBAR -->
+            <header class="s4-topbar">
+                <div class="s4-topbar-title">
+                    <h1>¡Hola, <span id="userName">Paciente</span>! 👋</h1>
+                    <span>Tu plan personalizado de rehabilitación asistida por IA</span>
+                </div>
+
+                <div class="s4-topbar-actions">
+                    <span id="userStatusBadge" class="hero-status-pill status-search" style="font-size: 0.75rem; padding: 6px 12px;">
+                        <i class="fa-solid fa-magnifying-glass"></i> Verificando...
+                    </span>
+
+                    <button type="button" class="s4-theme-btn" data-theme-toggle onclick="toggleSiraTheme()">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+
+                    <div class="notification-wrapper">
+                        <button id="bellBtn" class="btn-header-round" title="Mis Notificaciones">
+                            <i class="fa-regular fa-bell"></i>
+                            <span id="notificationBadge" class="badge-dot" style="display:none;"></span>
+                        </button>
+                        <div id="dropdownMenu" class="dropdown-content">
+                            <div id="requestsList">
+                                <div style="padding:15px; text-align:center; color:var(--s4-muted); font-size:0.86rem;">
+                                    Sin notificaciones nuevas
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
 
-            <!-- Perfil del Paciente -->
-            <a href="perfil.html" class="pro-doctor-chip" title="Editar Mi Perfil">
-                <img src="https://ui-avatars.com/api/?name=Pa&background=random" alt="Perfil" id="headerAvatar" class="pro-chip-avatar">
-                <div class="pro-chip-info">
-                    <span class="pro-chip-name" id="userNameHeader">Paciente</span>
-                    <span class="pro-chip-role" style="color: #60a5fa;"><i class="fa-solid fa-user-check"></i> Activo</span>
+                    <button id="logoutBtn" class="btn-header-round logout-danger" title="Cerrar Sesión">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    </button>
                 </div>
-            </a>
+            </header>
 
-            <!-- Cerrar Sesión -->
-            <button id="logoutBtn" class="btn-header-round logout-danger" title="Cerrar Sesión Segura">
-                <i class="fa-solid fa-arrow-right-from-bracket"></i>
-            </button>
-        </div>
+            <div class="s4-content-wrap">
+                <div id="heroAvatarLarge" style="display:none;"></div>
 
-    </header>
+                <section id="view-pac-rutinas" class="s4-view-panel active">
 
-    <div class="container" style="max-width: 1200px; padding: 25px 20px;">
-        
-        <!-- Tarjeta de Bienvenida y Estado del Paciente -->
-        <div class="patient-hero-card">
-            <div style="display: flex; align-items: center; gap: 18px;">
-                <div class="hero-avatar-large" id="heroAvatarLarge" style="width: 58px; height: 58px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);">
-                    <i class="fa-solid fa-user"></i>
-                </div>
-                <div>
-                    <h2 style="margin: 0 0 4px 0; font-size: 1.5rem; font-weight: 800; color: #ffffff;">
-                        ¡Hola, <span id="userName" style="background: linear-gradient(135deg, #38bdf8 0%, #10b981 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Paciente</span>! 👋
-                    </h2>
-                    <p style="margin: 0; font-size: 0.92rem; color: #94a3b8;">
-                        Aquí tienes tu plan de ejercicios terapéuticos asistidos por Inteligencia Artificial.
-                    </p>
-                </div>
-            </div>
-            <div>
-                <span id="userStatusBadge" class="hero-status-pill status-search" style="padding: 8px 16px; font-size: 0.82rem;">
-                    <i class="fa-solid fa-magnifying-glass"></i> Buscando Especialista
-                </span>
-            </div>
-        </div>
+                    <!-- Racha de Constancia -->
+                    <div class="s4-streak-banner">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="width: 42px; height: 42px; border-radius: 12px; background: var(--s4-primary-soft); color: var(--s4-primary); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                                <i class="fa-solid fa-fire-flame-curved"></i>
+                            </div>
+                            <div>
+                                <strong style="color: var(--s4-text); font-size: 0.96rem; display: block;">Constancia Terapéutica Semanal</strong>
+                                <span style="color: var(--s4-muted); font-size: 0.82rem;">Completa tus ejercicios con buena postura para acelerar tu alta médica</span>
+                            </div>
+                        </div>
 
-        <!-- Racha y Adherencia Semanal (Gamificación Médica) -->
-        <div class="weekly-streak-card">
-            <div style="display: flex; align-items: center; gap: 12px;">
-                <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(59, 130, 246, 0.15); color: #38bdf8; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
-                    <i class="fa-solid fa-fire-flame-curved"></i>
-                </div>
-                <div>
-                    <strong style="color: white; font-size: 0.95rem; display: block;">Constancia en tu Rehabilitación</strong>
-                    <span style="color: var(--text-muted); font-size: 0.8rem;">Cumple tus sesiones para acelerar tu recuperación articular</span>
-                </div>
-            </div>
-            
-            <div class="streak-days-row">
-                <div class="streak-day-pill done" title="Lunes (Completado)"><i class="fa-solid fa-check"></i></div>
-                <div class="streak-day-pill done" title="Martes (Completado)"><i class="fa-solid fa-check"></i></div>
-                <div class="streak-day-pill today" title="Hoy (En curso)">H</div>
-                <div class="streak-day-pill">J</div>
-                <div class="streak-day-pill">V</div>
-                <div class="streak-day-pill">S</div>
-                <div class="streak-day-pill">D</div>
-            </div>
-        </div>
+                        <div class="streak-days-row">
+                            <div class="streak-day-pill done" title="Lunes"><i class="fa-solid fa-check"></i></div>
+                            <div class="streak-day-pill done" title="Martes"><i class="fa-solid fa-check"></i></div>
+                            <div class="streak-day-pill today" title="Hoy">H</div>
+                            <div class="streak-day-pill">J</div>
+                            <div class="streak-day-pill">V</div>
+                            <div class="streak-day-pill">S</div>
+                            <div class="streak-day-pill">D</div>
+                        </div>
+                    </div>
 
-        <!-- Fila de Tarjetas de Resumen / Métricas Rápidas -->
-        <div class="quick-stats-grid">
-            <div class="metric-card">
-                <div class="metric-icon-box metric-icon-blue">
-                    <i class="fa-solid fa-dumbbell"></i>
-                </div>
-                <div class="metric-content">
-                    <span class="metric-label">Rutinas Pendientes</span>
-                    <span class="metric-value" id="stat-rutinas-pendientes">0</span>
-                </div>
-            </div>
+                    <!-- KPIs Rápidos -->
+                    <div class="quick-stats-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon-box metric-icon-blue">
+                                <i class="fa-solid fa-dumbbell"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-label">Rutinas Pendientes</span>
+                                <span class="metric-value" id="stat-rutinas-pendientes">0</span>
+                            </div>
+                        </div>
 
-            <div class="metric-card">
-                <div class="metric-icon-box metric-icon-green">
-                    <i class="fa-solid fa-user-doctor"></i>
-                </div>
-                <div class="metric-content">
-                    <span class="metric-label">Especialista Responsable</span>
-                    <span class="metric-value" id="stat-doctor-name" style="font-size: 1.1rem; line-height: 1.3;">Sin asignar</span>
-                </div>
-            </div>
+                        <div class="metric-card">
+                            <div class="metric-icon-box metric-icon-green">
+                                <i class="fa-solid fa-user-doctor"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-label">Especialista Asignado</span>
+                                <span class="metric-value" id="stat-doctor-name" style="font-size: 1.08rem; line-height: 1.3;">Sin asignar</span>
+                            </div>
+                        </div>
 
-            <a href="biblioteca.html" class="metric-card" style="text-decoration: none; color: inherit;">
-                <div class="metric-icon-box metric-icon-purple">
-                    <i class="fa-solid fa-book-medical"></i>
-                </div>
-                <div class="metric-content">
-                    <span class="metric-label">Guía de Biomecánica</span>
-                    <span class="metric-value" style="font-size: 0.95rem; color: #a78bfa;">Explorar Técnicas <i class="fa-solid fa-arrow-right" style="font-size: 0.8rem;"></i></span>
-                </div>
-            </a>
-        </div>
+                        <a href="biblioteca.html" class="metric-card" style="text-decoration: none;">
+                            <div class="metric-icon-box metric-icon-purple">
+                                <i class="fa-solid fa-book-medical"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-label">Guía Biomecánica</span>
+                                <span class="metric-value" style="font-size: 0.95rem; color: var(--s4-primary) !important;">Ver Videos <i class="fa-solid fa-arrow-right" style="font-size: 0.8rem;"></i></span>
+                            </div>
+                        </a>
+                    </div>
 
-        <!-- Banner del Doctor Asignado (Visible cuando ya tiene doctor) -->
-        <div id="assignedDoctorBox" class="assigned-doctor-banner" style="display: none; background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 16px; padding: 18px 24px;">
-            <div class="assigned-doctor-info" style="gap: 15px;">
-                <div style="width: 44px; height: 44px; border-radius: 50%; background: #3b82f6; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; border: 2px solid #60a5fa;">
-                    <i class="fa-solid fa-stethoscope"></i>
-                </div>
-                <div>
-                    <span style="font-size: 0.78rem; color: #94a3b8; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Tu Fisioterapeuta Asignado:</span>
-                    <strong class="assigned-doctor-name" id="assignedDoctorText" style="display: block; font-size: 1.1rem; color: #ffffff;">Dr. Especialista</strong>
-                </div>
-            </div>
-            <button id="btnCambiarDoctor" class="btn-change-doctor" style="padding: 8px 16px; font-size: 0.85rem; border-radius: 20px;">
-                <i class="fa-solid fa-arrow-right-arrow-left"></i> Cambiar Especialista
-            </button>
-        </div>
+                    <!-- Especialista Responsable -->
+                    <div id="assignedDoctorBox" class="assigned-doctor-banner" style="display: none; background: var(--s4-surface); border: 1px solid var(--s4-border); border-radius: 16px; padding: 16px 22px; box-shadow: var(--s4-shadow-sm);">
+                        <div class="assigned-doctor-info" style="gap: 14px;">
+                            <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--s4-primary-soft); color: var(--s4-primary); display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                                <i class="fa-solid fa-stethoscope"></i>
+                            </div>
+                            <div>
+                                <span style="font-size: 0.75rem; color: var(--s4-muted); font-weight: 700; text-transform: uppercase;">Fisioterapeuta Tratante:</span>
+                                <strong class="assigned-doctor-name" id="assignedDoctorText" style="display: block; font-size: 1.05rem;">Dr. Especialista</strong>
+                            </div>
+                        </div>
+                        <button id="btnCambiarDoctor" class="btn-change-doctor" style="padding: 8px 16px; border-radius: 999px;">
+                            <i class="fa-solid fa-arrow-right-arrow-left"></i> Cambiar Especialista
+                        </button>
+                    </div>
 
-        <!-- SECCIÓN 1: DIRECTORIO DE DOCTORES (Si el paciente aún no tiene especialista) -->
-        <div id="directorySection" style="display: none;">
-            <div style="text-align: center; margin-bottom: 30px;">
-                <div style="width: 70px; height: 70px; background: rgba(59, 130, 246, 0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px auto; font-size: 2rem; color: var(--primary);">
-                    <i class="fa-solid fa-user-doctor"></i>
-                </div>
-                <h3 style="font-size: 1.6rem; margin-bottom: 8px; color: #ffffff;">Elige a tu Fisioterapeuta</h3>
-                <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto; font-size: 0.95rem;">
-                    Selecciona a un especialista certificado para que evalúe tu caso clínico y te recete rutinas con IA.
-                </p>
-            </div>
+                    <!-- DIRECTORIO DE ESPECIALISTAS -->
+                    <div id="directorySection" style="display: none;">
+                        <div style="text-align: center; margin: 20px 0 28px 0;">
+                            <h3 style="font-size: 1.5rem; margin: 0 0 8px 0;">Selecciona a tu Fisioterapeuta</h3>
+                            <p style="color: var(--s4-muted); max-width: 520px; margin: 0 auto;">
+                                Vincula tu cuenta con un especialista certificado para recibir rutinas supervisadas con visión artificial.
+                            </p>
+                        </div>
 
-            <!-- Buscador en tiempo real de doctores -->
-            <div class="directory-search-wrapper" style="max-width: 520px; margin-bottom: 30px;">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="doctorSearchInput" class="directory-search-input" placeholder="Buscar especialista por nombre..." style="border-radius: 30px; padding: 14px 18px 14px 44px;">
-            </div>
-            
-            <div id="doctorsList" class="grid-container" style="gap: 20px;">
-                <p style="text-align: center; color: var(--text-muted); grid-column: 1 / -1;">Cargando especialistas disponibles...</p>
+                        <div class="directory-search-wrapper" style="max-width: 520px; margin-bottom: 26px;">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="doctorSearchInput" class="directory-search-input" placeholder="Buscar especialista o clínica..." style="margin-bottom:0;">
+                        </div>
+
+                        <div id="doctorsList" class="grid-container" style="gap: 20px;">
+                            <p style="text-align: center; color: var(--s4-muted); grid-column: 1 / -1;">Cargando especialistas disponibles...</p>
+                        </div>
+                    </div>
+
+                    <!-- LISTA DE EJERCICIOS PENDIENTES -->
+                    <div id="exercisesSection">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+                            <h3 style="margin: 0; font-size: 1.22rem; display: flex; align-items: center; gap: 10px;">
+                                <i class="fa-solid fa-calendar-check" style="color:var(--s4-primary);"></i> Tus Rutinas Prescritas
+                            </h3>
+                            <span id="badgeCountPending" style="background: var(--s4-primary-soft); color: var(--s4-primary); padding: 4px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 800;">
+                                0 tareas
+                            </span>
+                        </div>
+
+                        <div id="exercisesList">
+                            <p style="color: var(--s4-muted); padding: 25px; text-align: center;">Cargando tus tareas de rehabilitación...</p>
+                        </div>
+                    </div>
+
+                </section>
             </div>
         </div>
-
-        <!-- SECCIÓN 2: EJERCICIOS Y RUTINAS PENDIENTES -->
-        <div id="exercisesSection">
-            
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <h3 style="margin: 0; font-size: 1.3rem; display: flex; align-items: center; gap: 10px; color: #ffffff;">
-                    <i class="fa-solid fa-calendar-check text-primary"></i> Tus Rutinas Prescritas
-                </h3>
-                <span id="badgeCountPending" style="background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.35); padding: 4px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 700;">
-                    0 tareas
-                </span>
-            </div>
-            
-            <div id="exercisesList">
-                <p style="color: var(--text-muted); padding: 25px; text-align: center;">Cargando tus tareas de rehabilitación...</p>
-            </div>
-        </div>
-
     </div>
 
-    <!-- Scripts -->
+    <!-- BARRA DE NAVEGACIÓN INFERIOR MÓVIL -->
+    <nav class="s4-mobile-dock">
+        <button type="button" class="s4-dock-btn active" data-s4-nav="view-pac-rutinas" onclick="switchSiraView('view-pac-rutinas')">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <span>Terapias</span>
+        </button>
+        <a href="monitor.html?demo=true&tipo=flexion_codo&meta=5" class="s4-dock-btn">
+            <i class="fa-solid fa-camera"></i>
+            <span>Práctica IA</span>
+        </a>
+        <a href="biblioteca.html" class="s4-dock-btn">
+            <i class="fa-solid fa-book-medical"></i>
+            <span>Tutoriales</span>
+        </a>
+        <a href="perfil.html" class="s4-dock-btn">
+            <i class="fa-solid fa-user"></i>
+            <span>Mi Ficha</span>
+        </a>
+    </nav>
+
     <script type="module" src="./js/paciente.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="js/pwa-install.js" defer></script>

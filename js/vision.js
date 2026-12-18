@@ -7,8 +7,9 @@ import { doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/fireba
 const params = new URLSearchParams(window.location.search);
 const META_REPS = parseInt(params.get('meta')) || 10;
 const ASSIGNMENT_ID = params.get('id');
-const EXERCISE_TYPE = (params.get('tipo') || "flexion_codo").toLowerCase();
+let EXERCISE_TYPE = (params.get('tipo') || "flexion_codo").toLowerCase();
 let currentSide = (params.get('lado') || "derecho").toLowerCase();
+const IS_DEMO_MODE = params.get('demo') === 'true' || !ASSIGNMENT_ID;
 
 // ==========================================
 // 2. ELEMENTOS DOM
@@ -45,6 +46,36 @@ function obtenerNombreEjercicio(tipo) {
 if (lblTitle) lblTitle.innerText = obtenerNombreEjercicio(EXERCISE_TYPE);
 if (lblMeta) lblMeta.innerText = META_REPS;
 if (lblSideName) lblSideName.innerText = currentSide === 'izquierdo' ? 'Lado Izquierdo' : 'Lado Derecho';
+
+// Configurar Selector de Ejercicios en Vivo si está en Modo Demo / Práctica
+const demoSwitcher = document.getElementById('demoExerciseSwitcher');
+function resaltarPillDemoActiva() {
+    document.querySelectorAll('.demo-ex-pill').forEach(btn => {
+        const active = EXERCISE_TYPE.includes(btn.getAttribute('data-ex'));
+        btn.style.background = active ? '#0ea5e9' : 'transparent';
+        btn.style.color = active ? '#ffffff' : '#cbd5e1';
+    });
+}
+if (IS_DEMO_MODE && demoSwitcher) {
+    demoSwitcher.style.display = 'inline-flex';
+    resaltarPillDemoActiva();
+}
+
+window.cambiarEjercicioEnVivo = function(nuevoTipo) {
+    EXERCISE_TYPE = nuevoTipo.toLowerCase();
+    count = 0;
+    stage = null;
+    isFinished = false;
+    if (lblTitle) lblTitle.innerText = obtenerNombreEjercicio(EXERCISE_TYPE);
+    if (lblReps) lblReps.innerText = "0";
+    if (progressBar) progressBar.style.width = "0%";
+    if (lblFeedback) {
+        lblFeedback.innerText = `Protocolo: ${obtenerNombreEjercicio(EXERCISE_TYPE)}`;
+        lblFeedback.style.color = "#38bdf8";
+    }
+    resaltarPillDemoActiva();
+    speak(`Cambiando a ${obtenerNombreEjercicio(EXERCISE_TYPE)}`, { force: true });
+};
 
 // ==========================================
 // 3. SISTEMA DE VOZ INTELIGENTE (SPEECH SYNTHESIS)
@@ -455,8 +486,40 @@ async function finishExercise() {
             window.location.href = "dashboard-paciente.html";
 
         } else {
-            await Swal.fire('Modo Práctica Finalizado', `Has completado ${count} repeticiones libres con IA.`, 'success');
-            window.location.href = "biblioteca.html";
+            const decision = await Swal.fire({
+                title: '🎉 ¡Demo Biomecánica Completada!',
+                html: `
+                    <p style="color:#94a3b8; font-size:0.94rem; line-height:1.55;">
+                        Completaste <strong>${count} repeticiones</strong> de <strong>${obtenerNombreEjercicio(EXERCISE_TYPE)}</strong> con goniometría IA a 30 FPS y control postural activo.
+                    </p>
+                    <p style="color:#e2e8f0; font-size:0.9rem; font-weight:600; margin-top:10px;">
+                        ¿Deseas crear tu cuenta en SIRA para gestionar pacientes, registrar dolor EVA y emitir informes PDF firmados?
+                    </p>
+                `,
+                icon: 'success',
+                showCancelButton: true,
+                showDenyButton: true,
+                confirmButtonColor: '#0284c7',
+                denyButtonColor: '#10b981',
+                cancelButtonColor: '#334155',
+                confirmButtonText: '🚀 Crear Cuenta Gratis',
+                denyButtonText: '🔄 Seguir Probando Cámara',
+                cancelButtonText: 'Volver al Inicio'
+            });
+
+            if (decision.isConfirmed) {
+                window.location.href = "login.html?mode=register";
+            } else if (decision.isDenied) {
+                count = 0;
+                stage = null;
+                isFinished = false;
+                if (lblReps) lblReps.innerText = "0";
+                if (progressBar) progressBar.style.width = "0%";
+                if (lblFeedback) lblFeedback.innerText = "¡Listo! Continúa practicando";
+                camera.start();
+            } else {
+                window.location.href = "index.html#demo-ia";
+            }
         }
     } catch (error) {
         console.error("Error al guardar resultado:", error);

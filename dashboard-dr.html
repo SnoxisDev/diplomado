@@ -3,333 +3,395 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIRA - Estación Clínica del Especialista</title>
-    
-    <!-- Metadatos PWA para Móvil (Android & iOS) -->
+    <title>SIRA HealthTech — Estación Clínica del Especialista</title>
+
+    <!-- Motor de Tema Dual -->
+    <script src="js/theme.js"></script>
+
+    <!-- Metadatos PWA -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0b1120">
+    <meta name="theme-color" content="#0284c7">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="SIRA">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/sira-v4.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <!-- Librerías de Gráficos y PDF -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
-<body style="background-color: #0b1120; min-height: 100vh;">
+<body>
 
-    <!-- =========================================
-         APP BAR SUPERIOR ULTRA-MODERNA (SIRA 3.0)
-         ========================================= -->
-    <header class="pro-app-header">
-        
-        <!-- Logo y Marca -->
-        <a href="index.html" class="pro-brand-group" title="Ir al Inicio">
-            <img src="img/logo-sira.png.png" alt="SIRA" class="pro-brand-logo">
-            <div class="pro-brand-text">
-                <span class="pro-brand-title">SIRA</span>
-                <span class="pro-brand-sub"><i class="fa-solid fa-stethoscope"></i> Estación Clínica</span>
-            </div>
-        </a>
+    <div class="s4-app-shell">
 
-        <!-- Acciones Rápidas del Especialista -->
-        <div class="pro-header-actions">
-            
-            <!-- Notificaciones -->
-            <div class="notification-wrapper">
-                <button id="bellBtn" class="btn-header-round" title="Solicitudes Entrantes">
-                    <i class="fa-regular fa-bell"></i>
-                    <span id="notificationBadge" class="badge-dot" style="display:none;"></span>
-                </button>
-                
-                <div id="dropdownMenu" class="dropdown-content">
-                    <div id="requestsList">
-                        <div style="padding:15px; text-align:center; color:var(--text-muted); font-size:0.88rem;">
-                            Cargando solicitudes...
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Chip del Doctor con Avatar -->
-            <a href="perfil.html" class="pro-doctor-chip" title="Editar Mi Perfil Profesional">
-                <img src="https://ui-avatars.com/api/?name=Dr&background=random" alt="Perfil" id="headerAvatar" class="pro-chip-avatar">
-                <div class="pro-chip-info">
-                    <span class="pro-chip-name" id="doctorChipName">Dr. Especialista</span>
-                    <span class="pro-chip-role"><i class="fa-solid fa-circle-check"></i> Activo</span>
-                </div>
-            </a>
-
-            <!-- Cerrar Sesión -->
-            <button id="logoutBtn" class="btn-header-round logout-danger" title="Cerrar Sesión Segura">
-                <i class="fa-solid fa-arrow-right-from-bracket"></i>
-            </button>
-        </div>
-
-    </header>
-
-    <div class="container" style="max-width: 1280px; padding: 25px 20px;">
-        
-        <!-- Banner Superior de Bienvenida -->
-        <div class="dashboard-hero-banner" style="background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.85) 100%); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; padding: 22px 28px; margin-bottom: 25px; display: flex; align-items: center; justify-content: space-between; gap: 20px;">
-            <div class="hero-user-info" style="display: flex; align-items: center; gap: 18px;">
-                <div class="hero-avatar-large" id="heroDoctorAvatar" style="width: 58px; height: 58px; background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); color: white; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; box-shadow: 0 8px 20px rgba(59, 130, 246, 0.35);">
-                    <i class="fa-solid fa-user-doctor"></i>
-                </div>
-                <div class="hero-welcome-text">
-                    <h2 style="margin: 0 0 4px 0; font-size: 1.5rem; font-weight: 800; color: #ffffff;">
-                        Bienvenido, <span id="doctorNameHeader" style="background: linear-gradient(135deg, #38bdf8 0%, #3b82f6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Fisioterapeuta</span> 🩺
-                    </h2>
-                    <p id="doctorClinicSubtitle" style="margin: 0; font-size: 0.92rem; color: #94a3b8;">
-                        Panel clínico de supervisión biomecánica, prescripción personalizada y evolución en tiempo real.
-                    </p>
-                </div>
-            </div>
-            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                <a href="perfil.html" class="btn" style="background: rgba(59, 130, 246, 0.16); border: 1px solid rgba(59, 130, 246, 0.4); color: #60a5fa; padding: 8px 15px; border-radius: 20px; font-size: 0.8rem; text-decoration: none;">
-                    <i class="fa-solid fa-signature"></i> Configurar Logo y Firma PDF
-                </a>
-                <span class="hero-status-pill status-active" style="padding: 8px 16px; font-size: 0.82rem;">
-                    <i class="fa-solid fa-shield-halved"></i> Licencia Profesional SIRA
-                </span>
-            </div>
-        </div>
-
-        <!-- Métricas Rápidas y KPIs Clínicos -->
-        <div class="quick-stats-grid">
-            <div class="metric-card">
-                <div class="metric-icon-box metric-icon-blue">
-                    <i class="fa-solid fa-hospital-user"></i>
-                </div>
-                <div class="metric-content">
-                    <span class="metric-label">Mis Pacientes</span>
-                    <span class="metric-value" id="stat-dr-pacientes">0</span>
-                </div>
-            </div>
-
-            <div class="metric-card">
-                <div class="metric-icon-box metric-icon-purple">
-                    <i class="fa-solid fa-notes-medical"></i>
-                </div>
-                <div class="metric-content">
-                    <span class="metric-label">Rutinas Enviadas</span>
-                    <span class="metric-value" id="stat-dr-rutinas">0</span>
-                </div>
-            </div>
-
-            <div class="metric-card">
-                <div class="metric-icon-box metric-icon-green">
-                    <i class="fa-solid fa-circle-check"></i>
-                </div>
-                <div class="metric-content">
-                    <span class="metric-label">Sesiones Logradas</span>
-                    <span class="metric-value" id="stat-dr-completados">0</span>
-                </div>
-            </div>
-
-            <div class="metric-card">
-                <div class="metric-icon-box metric-icon-orange">
-                    <i class="fa-solid fa-inbox"></i>
-                </div>
-                <div class="metric-content">
-                    <span class="metric-label">Solicitudes Pendientes</span>
-                    <span class="metric-value" id="stat-dr-solicitudes">0</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Espacio de Trabajo Principal (2 Columnas) -->
-        <div class="grid-container doctor-workspace-grid" style="grid-template-columns: 1fr 1.4fr; gap: 25px; align-items: start;">
-            
-            <!-- Columna Izquierda: Directorio de Mis Pacientes -->
-            <div class="pro-card" style="min-height: 560px;">
-                <div class="pro-card-header">
-                    <h3 class="pro-card-title">
-                        <i class="fa-solid fa-users text-primary"></i> Pacientes Activos
-                    </h3>
-                    <span id="badgeActivePatientsCount" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); padding: 3px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 800;">
-                        0 activos
-                    </span>
-                </div>
-
-                <!-- Buscador de Pacientes en tiempo real -->
-                <div class="patient-search-box" style="margin-bottom: 16px;">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input type="text" id="patientSearchInput" placeholder="Buscar paciente por nombre o apellido..." style="padding: 12px 16px 12px 42px; border-radius: 12px; font-size: 0.9rem;">
-                </div>
-
-                <!-- Lista de Pacientes -->
-                <div id="patientsList" style="display: flex; flex-direction: column; gap: 10px; max-height: 480px; overflow-y: auto; padding-right: 4px;">
-                    <p style="color: var(--text-muted); text-align: center; padding: 25px;">Cargando lista de pacientes...</p>
-                </div>
-            </div>
-
-            <!-- Columna Derecha: Expediente Clínico y Consola de Prescripción -->
-            <div class="pro-card">
-                <div class="pro-card-header">
-                    <h3 class="pro-card-title">
-                        <i class="fa-solid fa-chart-line text-primary"></i> Expediente y Prescripción
-                    </h3>
-                </div>
-                
-                <!-- Caja de Paciente Seleccionado / Dossier Clínico -->
-                <div id="selectedPatientName" class="patient-selected-box" style="background: rgba(30, 41, 59, 0.5); border: 1px dashed rgba(59, 130, 246, 0.4); border-radius: 14px; padding: 14px 18px; margin-bottom: 20px; min-height: 56px;">
-                    <i class="fa-solid fa-circle-info" style="font-size: 1.4rem; color: #38bdf8;"></i>
+        <!-- =========================================
+             MENÚ LATERAL SAAS (SIDEBAR DESKTOP)
+             ========================================= -->
+        <aside class="s4-sidebar">
+            <div>
+                <a href="index.html" class="s4-brand-link">
+                    <img src="img/logo-sira.png.png" alt="SIRA">
                     <div>
-                        <strong style="display: block; font-size: 0.95rem; color: #f1f5f9;">Ningún paciente seleccionado</strong>
-                        <small style="color: var(--text-muted);">Selecciona un paciente en la lista izquierda para visualizar su telemetría y recetarle rutinas.</small>
+                        <span class="s4-brand-name">SIRA</span>
+                        <span class="s4-brand-tag">Estación Médica</span>
                     </div>
-                </div>
+                </a>
 
-                <!-- Gráfico de Rendimiento Articular -->
-                <div style="background: rgba(11, 17, 32, 0.6); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 14px; padding: 16px; margin-bottom: 25px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
-                        <span style="font-size: 0.8rem; color: #94a3b8; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">
-                            <i class="fa-solid fa-wave-square text-primary"></i> Evolución Clínica: Repeticiones vs. Dolor EVA
-                        </span>
-                        <span style="font-size: 0.74rem; color: #64748b;">Escala EVA: 1 (Sin dolor) a 10 (Severo)</span>
-                    </div>
-                    <div style="height: 220px; width: 100%; position: relative;">
-                        <canvas id="patientChart"></canvas>
-                    </div>
-                </div>
+                <div class="s4-nav-group-label">Clínica y Telemetría</div>
+                <nav class="s4-nav-list">
+                    <button type="button" class="s4-nav-item active" data-s4-nav="view-dr-consola" onclick="switchSiraView('view-dr-consola')">
+                        <i class="fa-solid fa-stethoscope"></i>
+                        <span>Pacientes y Prescripción</span>
+                    </button>
+                    <button type="button" class="s4-nav-item" data-s4-nav="view-dr-historial" onclick="switchSiraView('view-dr-historial')">
+                        <i class="fa-solid fa-file-medical"></i>
+                        <span>Historial e Informes PDF</span>
+                    </button>
+                </nav>
 
-                <!-- Consola Visual de Prescripción con IA -->
-                <div style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 20px;">
-                    <h4 style="margin: 0 0 16px 0; color: #ffffff; font-size: 1.08rem; display: flex; align-items: center; gap: 8px;">
-                        <i class="fa-solid fa-wand-magic-sparkles text-primary"></i> Prescribir Terapia con IA
-                    </h4>
-
-                    <form id="assignForm">
-                        
-                        <!-- Selects nativos ocultos para total compatibilidad con JS -->
-                        <select id="exerciseSelect" style="display: none;">
-                            <option value="flexion_codo" selected>flexion_codo</option>
-                            <option value="elevacion_lateral">elevacion_lateral</option>
-                            <option value="elevacion_frontal">elevacion_frontal</option>
-                            <option value="sentadilla">sentadilla</option>
-                        </select>
-
-                        <select id="sideSelect" style="display: none;">
-                            <option value="derecho" selected>derecho</option>
-                            <option value="izquierdo">izquierdo</option>
-                        </select>
-
-                        <!-- 1. SELECTOR VISUAL DE EJERCICIOS (4 TARJETAS) -->
-                        <label style="font-size: 0.82rem; color: #94a3b8; font-weight: 700; display: block; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">
-                            1. Selecciona el Ejercicio Biomecánico
-                        </label>
-                        
-                        <div class="exercise-picker-grid">
-                            <div class="exercise-pick-card active" data-val="flexion_codo" onclick="elegirEjercicioVisual('flexion_codo', this)">
-                                <div class="pick-card-icon"><i class="fa-solid fa-dumbbell"></i></div>
-                                <div class="pick-card-title">Flexión de Codo</div>
-                                <div class="pick-card-target">Bíceps Braquial • Rango 45°-160°</div>
-                            </div>
-
-                            <div class="exercise-pick-card" data-val="elevacion_lateral" onclick="elegirEjercicioVisual('elevacion_lateral', this)">
-                                <div class="pick-card-icon" style="color: #f59e0b;"><i class="fa-solid fa-person-arrow-up-from-line"></i></div>
-                                <div class="pick-card-title">Elevación Lateral</div>
-                                <div class="pick-card-target">Hombro / Abducción • 25°-90°</div>
-                            </div>
-
-                            <div class="exercise-pick-card" data-val="elevacion_frontal" onclick="elegirEjercicioVisual('elevacion_frontal', this)">
-                                <div class="pick-card-icon" style="color: #a78bfa;"><i class="fa-solid fa-hand-holding-hand"></i></div>
-                                <div class="pick-card-title">Elevación Frontal</div>
-                                <div class="pick-card-target">Deltoides Anterior • 20°-85°</div>
-                            </div>
-
-                            <div class="exercise-pick-card" data-val="sentadilla" onclick="elegirEjercicioVisual('sentadilla', this)">
-                                <div class="pick-card-icon" style="color: #10b981;"><i class="fa-solid fa-person-walking"></i></div>
-                                <div class="pick-card-title">Sentadilla Terapéutica</div>
-                                <div class="pick-card-target">Cuádriceps / Rodilla • 90°-165°</div>
-                            </div>
-                        </div>
-
-                        <!-- 2. SELECTOR VISUAL DE EXTREMIDAD (SEGMENTED SWITCH) -->
-                        <label style="font-size: 0.82rem; color: #94a3b8; font-weight: 700; display: block; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">
-                            2. Extremidad a Rehabilitar
-                        </label>
-                        
-                        <div class="side-segmented-switch">
-                            <button type="button" class="side-segmented-btn active" id="btnSideRight" onclick="elegirLadoVisual('derecho')">
-                                <i class="fa-solid fa-arrow-right"></i> Lado Derecho
-                            </button>
-                            <button type="button" class="side-segmented-btn" id="btnSideLeft" onclick="elegirLadoVisual('izquierdo')">
-                                <i class="fa-solid fa-arrow-left"></i> Lado Izquierdo
-                            </button>
-                        </div>
-
-                        <!-- 3. DOSIFICACIÓN DE REPETICIONES -->
-                        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
-                            <label style="font-size: 0.82rem; color: #94a3b8; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">
-                                3. Meta de Repeticiones
-                            </label>
-                            <span style="font-size: 0.8rem; color: var(--text-muted);">Dosis sugerida: 5 a 20</span>
-                        </div>
-
-                        <div style="display: grid; grid-template-columns: 100px 1fr; gap: 15px; align-items: center; margin-bottom: 12px;">
-                            <input type="number" id="repsMeta" value="10" min="1" max="100" style="margin: 0; padding: 10px; text-align: center; font-size: 1.1rem; font-weight: 800; border-radius: 10px;">
-                            
-                            <div class="dose-presets-row" style="margin: 0;">
-                                <button type="button" class="btn-dose-chip" onclick="setPresetReps(5)">5 reps</button>
-                                <button type="button" class="btn-dose-chip active" onclick="setPresetReps(10)">10 reps</button>
-                                <button type="button" class="btn-dose-chip" onclick="setPresetReps(15)">15 reps</button>
-                                <button type="button" class="btn-dose-chip" onclick="setPresetReps(20)">20 reps</button>
-                            </div>
-                        </div>
-
-                        <!-- Botón de Envío -->
-                        <button type="submit" id="btnAssign" class="btn-prescribe-hero" disabled>
-                            <i class="fa-solid fa-paper-plane"></i> Prescribir Tratamiento con IA
-                        </button>
-                    </form>
-                </div>
+                <div class="s4-nav-group-label" style="margin-top: 20px;">Consultorio</div>
+                <nav class="s4-nav-list">
+                    <a href="perfil.html" class="s4-nav-item">
+                        <i class="fa-solid fa-signature"></i>
+                        <span>Logo y Firma Digital</span>
+                    </a>
+                    <a href="biblioteca.html" class="s4-nav-item">
+                        <i class="fa-solid fa-book-medical"></i>
+                        <span>Biblioteca Biomecánica</span>
+                    </a>
+                    <a href="monitor.html?demo=true&tipo=flexion_codo&meta=5" class="s4-nav-item">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>Simulador IA en Vivo</span>
+                    </a>
+                </nav>
             </div>
 
-        </div>
-
-        <!-- SECCIÓN INFERIOR: HISTORIAL CLÍNICO GLOBAL -->
-        <div class="pro-card" style="margin-top: 30px;">
-            <div class="pro-card-header">
-                <h3 class="pro-card-title">
-                    <i class="fa-solid fa-clock-rotate-left text-warning"></i> Historial Clínico y Auditoría de Sesiones
-                </h3>
-                <button id="btnRefreshHistory" class="btn" style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); color: #f8fafc; font-size: 0.84rem; padding: 8px 16px; border-radius: 20px;">
-                    <i class="fa-solid fa-arrows-rotate"></i> Actualizar Registros
+            <div class="s4-sidebar-footer">
+                <button type="button" class="s4-theme-btn" data-theme-toggle onclick="toggleSiraTheme()" style="width: 100%; justify-content: center;">
+                    <i class="fa-solid fa-moon"></i>
+                    <span class="theme-btn-label">Cambiar Tema</span>
                 </button>
-            </div>
 
-            <div class="pro-table-wrapper">
-                <table class="pro-table">
-                    <thead>
-                        <tr>
-                            <th>Paciente</th>
-                            <th>Tratamiento Prescrito</th>
-                            <th>Rendimiento / Meta</th>
-                            <th>Dolor EVA</th>
-                            <th>Fecha de Ejecución</th>
-                            <th>Acciones Clínicas</th>
-                        </tr>
-                    </thead>
-                    <tbody id="historyTableBody">
-                        <tr><td colspan="6" style="text-align:center; padding: 30px; color: var(--text-muted);"><i class="fa-solid fa-spinner fa-spin"></i> Cargando sesiones clínicas...</td></tr>
-                    </tbody>
-                </table>
+                <a href="perfil.html" class="s4-user-mini-card" title="Configurar Perfil y Firma">
+                    <img src="https://ui-avatars.com/api/?name=Dr&background=0284c7&color=fff" alt="Perfil" id="headerAvatar">
+                    <div style="min-width: 0; flex: 1;">
+                        <strong id="doctorChipName" style="font-size: 0.84rem; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Dr. Especialista</strong>
+                        <span style="font-size: 0.7rem; color: var(--s4-success); font-weight: 700;">● Licencia Activa</span>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <!-- =========================================
+             ÁREA DE TRABAJO PRINCIPAL
+             ========================================= -->
+        <div class="s4-main-area">
+
+            <!-- TOPBAR -->
+            <header class="s4-topbar">
+                <div class="s4-topbar-title">
+                    <h1>Hola, <span id="doctorNameHeader">Fisioterapeuta</span> 🩺</h1>
+                    <span id="doctorClinicSubtitle">Estación clínica de supervisión biomecánica y evolución EVA</span>
+                </div>
+
+                <div class="s4-topbar-actions">
+                    <button type="button" class="s4-theme-btn" data-theme-toggle onclick="toggleSiraTheme()">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+
+                    <!-- Campana de Solicitudes -->
+                    <div class="notification-wrapper">
+                        <button id="bellBtn" class="btn-header-round" title="Solicitudes de Pacientes">
+                            <i class="fa-regular fa-bell"></i>
+                            <span id="notificationBadge" class="badge-dot" style="display:none;"></span>
+                        </button>
+                        <div id="dropdownMenu" class="dropdown-content">
+                            <div id="requestsList">
+                                <div style="padding:15px; text-align:center; color:var(--s4-muted); font-size:0.86rem;">
+                                    Cargando solicitudes...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="perfil.html" class="s4-theme-btn" style="text-decoration:none; color:var(--s4-primary);">
+                        <i class="fa-solid fa-signature"></i>
+                        <span style="display:none;" class="desktop-only-label">Marca Blanca</span>
+                    </a>
+
+                    <button id="logoutBtn" class="btn-header-round logout-danger" title="Cerrar Sesión">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="s4-content-wrap">
+
+                <!-- Avatar oculto auxiliar para compatibilidad con doctor.js -->
+                <div id="heroDoctorAvatar" style="display:none;"></div>
+
+                <!-- FILA DE MÉTRICAS CLÍNICAS (Visible siempre arriba) -->
+                <div class="quick-stats-grid" style="margin-bottom: 24px;">
+                    <div class="metric-card">
+                        <div class="metric-icon-box metric-icon-blue">
+                            <i class="fa-solid fa-hospital-user"></i>
+                        </div>
+                        <div class="metric-content">
+                            <span class="metric-label">Mis Pacientes</span>
+                            <span class="metric-value" id="stat-dr-pacientes">0</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon-box metric-icon-purple">
+                            <i class="fa-solid fa-notes-medical"></i>
+                        </div>
+                        <div class="metric-content">
+                            <span class="metric-label">Rutinas Enviadas</span>
+                            <span class="metric-value" id="stat-dr-rutinas">0</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon-box metric-icon-green">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div class="metric-content">
+                            <span class="metric-label">Sesiones Logradas</span>
+                            <span class="metric-value" id="stat-dr-completados">0</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-icon-box metric-icon-orange">
+                            <i class="fa-solid fa-inbox"></i>
+                        </div>
+                        <div class="metric-content">
+                            <span class="metric-label">Solicitudes Nuevas</span>
+                            <span class="metric-value" id="stat-dr-solicitudes">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =========================================
+                     VISTA 1: CONSOLA DE PACIENTES Y PRESCRIPCIÓN
+                     ========================================= -->
+                <section id="view-dr-consola" class="s4-view-panel active">
+                    <div class="grid-container doctor-workspace-grid" style="grid-template-columns: 1fr 1.42fr; gap: 24px; align-items: start;">
+
+                        <!-- Columna Izquierda: Lista de Pacientes -->
+                        <div class="pro-card" style="min-height: 540px;">
+                            <div class="pro-card-header">
+                                <h3 class="pro-card-title">
+                                    <i class="fa-solid fa-users" style="color:var(--s4-primary);"></i> Pacientes Activos
+                                </h3>
+                                <span id="badgeActivePatientsCount" style="background: var(--s4-primary-soft); color: var(--s4-primary); padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;">
+                                    0 activos
+                                </span>
+                            </div>
+
+                            <div class="patient-search-box" style="margin-bottom: 16px;">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="patientSearchInput" placeholder="Buscar paciente por nombre..." style="padding: 11px 14px 11px 40px; margin-bottom: 0;">
+                            </div>
+
+                            <div id="patientsList" style="display: flex; flex-direction: column; gap: 10px; max-height: 470px; overflow-y: auto;">
+                                <p style="color: var(--s4-muted); text-align: center; padding: 25px;">Cargando lista de pacientes...</p>
+                            </div>
+                        </div>
+
+                        <!-- Columna Derecha: Dossier, Gráfica EVA y Prescriptor -->
+                        <div class="pro-card">
+                            <div class="pro-card-header">
+                                <h3 class="pro-card-title">
+                                    <i class="fa-solid fa-chart-line" style="color:var(--s4-primary);"></i> Expediente y Prescripción IA
+                                </h3>
+                                <button type="button" onclick="switchSiraView('view-dr-historial')" class="s4-theme-btn" style="font-size:0.78rem; padding:6px 12px;">
+                                    <i class="fa-solid fa-file-pdf" style="color:var(--s4-danger);"></i> Ver Informes PDF
+                                </button>
+                            </div>
+
+                            <!-- Dossier del Paciente Seleccionado -->
+                            <div id="selectedPatientName" class="patient-selected-box" style="background: var(--s4-surface-2); border: 1px dashed var(--s4-border-strong); border-radius: 14px; padding: 14px 18px; margin-bottom: 20px;">
+                                <i class="fa-solid fa-circle-info" style="font-size: 1.35rem; color: var(--s4-primary);"></i>
+                                <div>
+                                    <strong style="display: block; font-size: 0.94rem; color: var(--s4-text);">Ningún paciente seleccionado</strong>
+                                    <small style="color: var(--s4-muted);">Haz clic en un paciente a la izquierda para ver su curva de dolor EVA y prescribir terapia.</small>
+                                </div>
+                            </div>
+
+                            <!-- Gráfica Dual Chart.js -->
+                            <div style="background: var(--s4-surface-2); border: 1px solid var(--s4-border); border-radius: 16px; padding: 16px; margin-bottom: 24px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+                                    <span style="font-size: 0.78rem; color: var(--s4-muted); font-weight: 800; text-transform: uppercase;">
+                                        <i class="fa-solid fa-wave-square" style="color:var(--s4-primary);"></i> Repeticiones vs. Dolor EVA (1-10)
+                                    </span>
+                                    <span style="font-size: 0.73rem; color: var(--s4-muted);">EVA: 1 (Sin dolor) → 10 (Severo)</span>
+                                </div>
+                                <div style="height: 220px; width: 100%; position: relative;">
+                                    <canvas id="patientChart"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Consola Visual de Prescripción -->
+                            <div style="border-top: 1px solid var(--s4-border); padding-top: 20px;">
+                                <h4 style="margin: 0 0 14px 0; font-size: 1.04rem; display: flex; align-items: center; gap: 8px;">
+                                    <i class="fa-solid fa-wand-magic-sparkles" style="color:var(--s4-primary);"></i> Prescribir Nuevo Protocolo Biomecánico
+                                </h4>
+
+                                <form id="assignForm">
+                                    <select id="exerciseSelect" style="display: none;">
+                                        <option value="flexion_codo" selected>flexion_codo</option>
+                                        <option value="elevacion_lateral">elevacion_lateral</option>
+                                        <option value="elevacion_frontal">elevacion_frontal</option>
+                                        <option value="sentadilla">sentadilla</option>
+                                    </select>
+
+                                    <select id="sideSelect" style="display: none;">
+                                        <option value="derecho" selected>derecho</option>
+                                        <option value="izquierdo">izquierdo</option>
+                                    </select>
+
+                                    <label style="font-size: 0.78rem; color: var(--s4-muted); font-weight: 800; display: block; margin-bottom: 8px; text-transform: uppercase;">
+                                        1. Protocolo Articular
+                                    </label>
+
+                                    <div class="exercise-picker-grid">
+                                        <div class="exercise-pick-card active" data-val="flexion_codo" onclick="elegirEjercicioVisual('flexion_codo', this)">
+                                            <div class="pick-card-icon"><i class="fa-solid fa-dumbbell"></i></div>
+                                            <div class="pick-card-title">Flexión de Codo</div>
+                                            <div class="pick-card-target">Bíceps • 45° a 160°</div>
+                                        </div>
+
+                                        <div class="exercise-pick-card" data-val="elevacion_lateral" onclick="elegirEjercicioVisual('elevacion_lateral', this)">
+                                            <div class="pick-card-icon" style="color: var(--s4-warning);"><i class="fa-solid fa-person-arrow-up-from-line"></i></div>
+                                            <div class="pick-card-title">Elevación Lateral</div>
+                                            <div class="pick-card-target">Hombro • 25° a 90°</div>
+                                        </div>
+
+                                        <div class="exercise-pick-card" data-val="elevacion_frontal" onclick="elegirEjercicioVisual('elevacion_frontal', this)">
+                                            <div class="pick-card-icon" style="color: var(--s4-purple);"><i class="fa-solid fa-hand-holding-hand"></i></div>
+                                            <div class="pick-card-title">Elevación Frontal</div>
+                                            <div class="pick-card-target">Deltoides • 20° a 85°</div>
+                                        </div>
+
+                                        <div class="exercise-pick-card" data-val="sentadilla" onclick="elegirEjercicioVisual('sentadilla', this)">
+                                            <div class="pick-card-icon" style="color: var(--s4-success);"><i class="fa-solid fa-person-walking"></i></div>
+                                            <div class="pick-card-title">Sentadilla Terapéutica</div>
+                                            <div class="pick-card-target">Rodilla • 90° a 165°</div>
+                                        </div>
+                                    </div>
+
+                                    <label style="font-size: 0.78rem; color: var(--s4-muted); font-weight: 800; display: block; margin-bottom: 8px; text-transform: uppercase;">
+                                        2. Extremidad a Tratar
+                                    </label>
+
+                                    <div class="side-segmented-switch">
+                                        <button type="button" class="side-segmented-btn active" id="btnSideRight" onclick="elegirLadoVisual('derecho')">
+                                            <i class="fa-solid fa-arrow-right"></i> Lado Derecho
+                                        </button>
+                                        <button type="button" class="side-segmented-btn" id="btnSideLeft" onclick="elegirLadoVisual('izquierdo')">
+                                            <i class="fa-solid fa-arrow-left"></i> Lado Izquierdo
+                                        </button>
+                                    </div>
+
+                                    <label style="font-size: 0.78rem; color: var(--s4-muted); font-weight: 800; display: block; margin-bottom: 8px; text-transform: uppercase;">
+                                        3. Meta de Repeticiones
+                                    </label>
+
+                                    <div style="display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; margin-bottom: 18px;">
+                                        <input type="number" id="repsMeta" value="10" min="1" max="100" style="margin: 0; padding: 10px; text-align: center; font-size: 1.08rem; font-weight: 800;">
+                                        <div class="dose-presets-row" style="margin: 0;">
+                                            <button type="button" class="btn-dose-chip" onclick="setPresetReps(5)">5 reps</button>
+                                            <button type="button" class="btn-dose-chip active" onclick="setPresetReps(10)">10 reps</button>
+                                            <button type="button" class="btn-dose-chip" onclick="setPresetReps(15)">15 reps</button>
+                                            <button type="button" class="btn-dose-chip" onclick="setPresetReps(20)">20 reps</button>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" id="btnAssign" class="btn-prescribe-hero" disabled>
+                                        <i class="fa-solid fa-paper-plane"></i> Enviar Prescripción al Paciente
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- =========================================
+                     VISTA 2: HISTORIAL E INFORMES PDF MARCA BLANCA
+                     ========================================= -->
+                <section id="view-dr-historial" class="s4-view-panel">
+                    <div class="pro-card">
+                        <div class="pro-card-header" style="flex-wrap: wrap; gap: 12px;">
+                            <div>
+                                <h3 class="pro-card-title">
+                                    <i class="fa-solid fa-file-medical" style="color:var(--s4-primary);"></i> Auditoría Clínica e Informes PDF Marca Blanca
+                                </h3>
+                                <small style="color:var(--s4-muted);">Descarga informes firmados con el logo de tu consultorio o envía seguimiento directo por WhatsApp.</small>
+                            </div>
+                            <div style="display:flex; gap:8px;">
+                                <a href="perfil.html" class="s4-theme-btn" style="text-decoration:none;">
+                                    <i class="fa-solid fa-signature"></i> Configurar Logo/Firma
+                                </a>
+                                <button id="btnRefreshHistory" class="s4-theme-btn">
+                                    <i class="fa-solid fa-arrows-rotate"></i> Actualizar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="pro-table-wrapper">
+                            <table class="pro-table">
+                                <thead>
+                                    <tr>
+                                        <th>Paciente</th>
+                                        <th>Tratamiento Prescrito</th>
+                                        <th>Rendimiento / Meta</th>
+                                        <th>Dolor EVA</th>
+                                        <th>Fecha de Ejecución</th>
+                                        <th>Acciones Clínicas</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="historyTableBody">
+                                    <tr><td colspan="6" style="text-align:center; padding: 30px; color: var(--s4-muted);"><i class="fa-solid fa-spinner fa-spin"></i> Cargando sesiones clínicas...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
             </div>
         </div>
-
     </div>
 
-    <!-- Scripts de Interacción Visual y Lógica -->
+    <!-- BARRA DE NAVEGACIÓN INFERIOR MÓVIL -->
+    <nav class="s4-mobile-dock">
+        <button type="button" class="s4-dock-btn active" data-s4-nav="view-dr-consola" onclick="switchSiraView('view-dr-consola')">
+            <i class="fa-solid fa-stethoscope"></i>
+            <span>Consola</span>
+        </button>
+        <button type="button" class="s4-dock-btn" data-s4-nav="view-dr-historial" onclick="switchSiraView('view-dr-historial')">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>Informes</span>
+        </button>
+        <a href="biblioteca.html" class="s4-dock-btn">
+            <i class="fa-solid fa-book-medical"></i>
+            <span>Guía IA</span>
+        </a>
+        <a href="perfil.html" class="s4-dock-btn">
+            <i class="fa-solid fa-signature"></i>
+            <span>Mi Clínica</span>
+        </a>
+    </nav>
+
     <script>
-        // Funciones interactivas del Selector Visual de Ejercicios
         function elegirEjercicioVisual(val, cardElement) {
             document.querySelectorAll('.exercise-pick-card').forEach(c => c.classList.remove('active'));
             cardElement.classList.add('active');
@@ -337,12 +399,10 @@
             if (nativeSelect) nativeSelect.value = val;
         }
 
-        // Selector Visual de Extremidad
         function elegirLadoVisual(lado) {
             const btnR = document.getElementById('btnSideRight');
             const btnL = document.getElementById('btnSideLeft');
             const nativeSelect = document.getElementById('sideSelect');
-
             if (lado === 'derecho') {
                 btnR.classList.add('active');
                 btnL.classList.remove('active');
@@ -354,17 +414,11 @@
             }
         }
 
-        // Botones rápidos de repeticiones
         function setPresetReps(val) {
             const input = document.getElementById('repsMeta');
             if (input) input.value = val;
-
             document.querySelectorAll('.btn-dose-chip').forEach(btn => {
-                if (btn.innerText.includes(val)) {
-                    btn.classList.add('active');
-                } else {
-                    btn.classList.remove('active');
-                }
+                btn.classList.toggle('active', btn.innerText.includes(val));
             });
         }
     </script>

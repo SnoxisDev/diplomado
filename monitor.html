@@ -194,8 +194,14 @@
             <i class="fa-solid fa-arrow-left"></i> Salir
         </a>
 
-        <!-- Controles Rápidos de Sesión (Lado y Voz) -->
-        <div class="hud-controls-group" style="display: flex; align-items: center; gap: 8px;">
+        <!-- Controles Rápidos de Sesión (Lado, Voz y Selector Demo en Vivo) -->
+        <div class="hud-controls-group" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <div id="demoExerciseSwitcher" style="display: none; align-items: center; gap: 4px; background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(56, 189, 248, 0.45); padding: 4px; border-radius: 999px;">
+                <button type="button" class="demo-ex-pill" data-ex="flexion_codo" onclick="cambiarEjercicioEnVivo('flexion_codo')" style="background:transparent; color:#cbd5e1; border:none; padding:5px 11px; border-radius:999px; font-size:0.76rem; font-weight:700; cursor:pointer;">💪 Codo</button>
+                <button type="button" class="demo-ex-pill" data-ex="elevacion_lateral" onclick="cambiarEjercicioEnVivo('elevacion_lateral')" style="background:transparent; color:#cbd5e1; border:none; padding:5px 11px; border-radius:999px; font-size:0.76rem; font-weight:700; cursor:pointer;">🕊️ Lateral</button>
+                <button type="button" class="demo-ex-pill" data-ex="elevacion_frontal" onclick="cambiarEjercicioEnVivo('elevacion_frontal')" style="background:transparent; color:#cbd5e1; border:none; padding:5px 11px; border-radius:999px; font-size:0.76rem; font-weight:700; cursor:pointer;">🎯 Frontal</button>
+                <button type="button" class="demo-ex-pill" data-ex="sentadilla" onclick="cambiarEjercicioEnVivo('sentadilla')" style="background:transparent; color:#cbd5e1; border:none; padding:5px 11px; border-radius:999px; font-size:0.76rem; font-weight:700; cursor:pointer;">🦵 Sentadilla</button>
+            </div>
             <button id="btnToggleSide" class="hud-control-btn" title="Alternar entre Lado Derecho e Izquierdo">
                 <i class="fa-solid fa-arrows-rotate text-primary"></i> <span id="lblSideName">Lado Derecho</span>
             </button>
@@ -254,6 +260,17 @@
     <script>
         function confirmarSalida(e) {
             e.preventDefault();
+            const urlParams = new URLSearchParams(window.location.search);
+            const isDemo = urlParams.get('demo') === 'true' || !urlParams.get('id');
+            if (isDemo) {
+                if (document.referrer && (document.referrer.includes('dashboard-dr') || document.referrer.includes('dashboard-paciente') || document.referrer.includes('biblioteca'))) {
+                    window.location.href = document.referrer;
+                } else {
+                    window.location.href = "index.html#demo-ia";
+                }
+                return false;
+            }
+
             Swal.fire({
                 title: '¿Terminar sesión antes de tiempo?',
                 text: 'Si sales ahora, las repeticiones incompletas no se registrarán como sesión finalizada.',

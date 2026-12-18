@@ -379,7 +379,7 @@ function renderPatientsList(lista) {
                     ${initial}
                 </div>
                 <div style="min-width:0;">
-                    <div style="font-weight:700; font-size: 0.95rem; color: #ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${data.nombre_paciente}</div>
+                    <div style="font-weight:700; font-size: 0.95rem; color: var(--s4-text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${data.nombre_paciente}</div>
                     <div id="${diagId}" style="font-size:0.76rem; color:#34d399; display: flex; align-items: center; gap: 5px;">
                         <span style="width: 7px; height: 7px; background: #10b981; border-radius: 50%; display: inline-block;"></span> En tratamiento
                     </div>
@@ -411,8 +411,8 @@ function renderPatientsList(lista) {
                 boxSelected.style.borderStyle = 'solid';
                 boxSelected.style.borderColor = 'rgba(59, 130, 246, 0.5)';
                 boxSelected.innerHTML = isImage
-                    ? `<div style="display:flex; align-items:center; gap:12px; width:100%;"><div style="width:44px; height:44px; border-radius:50%; overflow:hidden; border:2px solid #3b82f6; flex-shrink:0;">${currentAvatarHTML}</div><div><strong style="font-size: 1rem; color: white;">${data.nombre_paciente}</strong><br><small style="color:#60a5fa; font-weight:600;">${diagTexto}</small></div></div>`
-                    : `<i class="fa-solid fa-user-check text-primary" style="font-size:1.4rem;"></i> <div><strong style="font-size: 1rem; color: white;">${data.nombre_paciente}</strong><br><small style="color:#60a5fa; font-weight:600;">${diagTexto}</small></div>`;
+                    ? `<div style="display:flex; align-items:center; gap:12px; width:100%;"><div style="width:44px; height:44px; border-radius:50%; overflow:hidden; border:2px solid var(--s4-primary); flex-shrink:0;">${currentAvatarHTML}</div><div><strong style="font-size: 1rem; color: var(--s4-text);">${data.nombre_paciente}</strong><br><small style="color:var(--s4-primary); font-weight:600;">${diagTexto}</small></div></div>`
+                    : `<i class="fa-solid fa-user-check" style="font-size:1.4rem; color:var(--s4-primary);"></i> <div><strong style="font-size: 1rem; color: var(--s4-text);">${data.nombre_paciente}</strong><br><small style="color:var(--s4-primary); font-weight:600;">${diagTexto}</small></div>`;
             }
 
             const btnAssign = document.getElementById('btnAssign');
@@ -646,7 +646,7 @@ async function cargarHistorialGlobal() {
                     <div style="display:flex; align-items:center; gap:10px;">
                         ${avatarHtml}
                         <div>
-                            <strong style="color:#ffffff; display:block;">${patientData.nombre || 'Sin Nombre'}</strong>
+                            <strong style="color:var(--s4-text); display:block;">${patientData.nombre || 'Sin Nombre'}</strong>
                             ${patientData.cedula ? `<small style="color:#64748b; font-size:0.72rem;">ID: ${patientData.cedula}</small>` : ''}
                         </div>
                     </div>
@@ -658,7 +658,7 @@ async function cargarHistorialGlobal() {
                 <td><strong style="color:#10b981; font-size:1.08rem;">${data.reps_realizadas}</strong> <span style="color:#64748b;">/ ${data.reps_meta} reps</span></td>
                 <td>${renderizarBadgeEVA(dolorEVA)}</td>
                 <td>
-                    <small style="color:#e2e8f0; font-weight:600; display:block;">${fechaStr}</small>
+                    <small style="color:var(--s4-text-2); font-weight:600; display:block;">${fechaStr}</small>
                     <small style="color:#64748b; font-size:0.72rem;">${horaStr}</small>
                 </td>
                 <td>

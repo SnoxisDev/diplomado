@@ -3,643 +3,662 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIRA - Sistema Inteligente De Rehabilitación Asistida</title>
-    
+    <title>SIRA HealthTech — Tele-Rehabilitación y Goniometría por Inteligencia Artificial</title>
+
+    <!-- Motor de Tema Dual (Ejecución inmediata sin parpadeo) -->
+    <script src="js/theme.js"></script>
+
     <!-- Metadatos PWA para Móvil (Android & iOS) -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#0284c7">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="SIRA">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 
-    <!-- Fuentes y Estilos -->
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/sira-v4.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .faq-item {
+            background: var(--s4-surface);
+            border: 1px solid var(--s4-border);
+            border-radius: 16px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: border-color 0.2s ease;
+        }
+        .faq-question {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--s4-text);
+            cursor: pointer;
+        }
+        .faq-answer {
+            display: none;
+            padding: 0 24px 20px 24px;
+            color: var(--s4-muted);
+            font-size: 0.94rem;
+            line-height: 1.65;
+        }
+        .faq-item.open {
+            border-color: var(--s4-primary-bright);
+        }
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+        .s4-mobile-menu {
+            display: none;
+            padding: 16px 24px 24px 24px;
+            background: var(--s4-surface);
+            border-bottom: 1px solid var(--s4-border);
+            flex-direction: column;
+            gap: 14px;
+        }
+        .s4-mobile-menu.open {
+            display: flex;
+        }
+        .s4-mobile-toggle {
+            display: none;
+            background: var(--s4-surface-2);
+            border: 1px solid var(--s4-border-strong);
+            color: var(--s4-text);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+        }
+        @media (max-width: 960px) {
+            .s4-mobile-toggle { display: inline-flex; }
+            .s4-desktop-cta { display: none !important; }
+        }
+    </style>
 </head>
-<body class="landing-body">
+<body>
 
     <!-- =========================================
-         BARRA DE NAVEGACIÓN PRINCIPAL
+         BARRA DE NAVEGACIÓN COMERCIAL SIRA 4.0
          ========================================= -->
-    <header class="landing-nav-header">
-        <div class="landing-nav-container">
-            
-            <a href="index.html" class="landing-brand">
-                <img src="img/logo-sira.png.png" alt="Logo SIRA" class="landing-logo-img">
-                <div class="landing-brand-text">
-                    <span class="brand-title">SIRA</span>
-                    <span class="brand-sub">TeleRehab AI</span>
+    <header class="s4-landing-nav">
+        <div class="s4-landing-nav-inner">
+            <a href="index.html" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+                <img src="img/logo-sira.png.png" alt="SIRA" style="height: 42px; width: auto;">
+                <div>
+                    <span class="s4-brand-name">SIRA</span>
+                    <span class="s4-brand-tag">Clinical AI Suite</span>
                 </div>
             </a>
 
-            <nav class="landing-menu">
-                <a href="#inicio" class="nav-link active">Inicio</a>
-                <a href="#sistema" class="nav-link">El Sistema</a>
-                <a href="#como-funciona" class="nav-link">¿Cómo Funciona?</a>
-                <a href="#modulos" class="nav-link">Módulos</a>
-                <a href="#ejercicios" class="nav-link">Ejercicios</a>
-                <a href="#beneficios" class="nav-link">Beneficios</a>
+            <nav class="s4-landing-links">
+                <a href="#demo-ia">Demo IA en Vivo</a>
+                <a href="#plataforma">Tecnología Clínica</a>
+                <a href="#comparativa">Ventajas</a>
+                <a href="#planes">Planes</a>
+                <a href="biblioteca.html">Biblioteca</a>
+                <a href="#faq">Preguntas</a>
             </nav>
 
-            <div class="landing-actions">
-                <button type="button" onclick="instalarPWA()" class="btn" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); font-size: 0.82rem; padding: 7px 14px; border-radius: 20px;">
-                    <i class="fa-solid fa-mobile-screen-button"></i> App Móvil
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <button type="button" class="s4-theme-btn" data-theme-toggle onclick="toggleSiraTheme()">
+                    <i class="fa-solid fa-moon"></i>
+                    <span class="theme-btn-label" style="display: none;">Tema</span>
                 </button>
-                <a href="login.html" class="btn-landing-login">
-                    <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión
-                </a>
-                <a href="login.html?mode=register" class="btn-landing-cta">
-                    <i class="fa-solid fa-user-plus"></i> Registrarse
-                </a>
-            </div>
 
-            <!-- Botón de Menú Móvil -->
-            <button class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Abrir menú">
-                <i class="fa-solid fa-bars"></i>
-            </button>
+                <button type="button" onclick="instalarPWA()" class="s4-theme-btn s4-desktop-cta" style="color: var(--s4-success); border-color: rgba(16, 185, 129, 0.35);">
+                    <i class="fa-solid fa-mobile-screen-button"></i> App
+                </button>
+
+                <a href="login.html" class="s4-btn-secondary s4-desktop-cta" style="padding: 9px 18px; border-radius: 11px; font-size: 0.88rem;">
+                    Iniciar Sesión
+                </a>
+
+                <a href="login.html?mode=register" class="s4-btn-primary s4-desktop-cta" style="padding: 10px 18px; border-radius: 11px; font-size: 0.88rem;">
+                    Probar Gratis
+                </a>
+
+                <button type="button" class="s4-mobile-toggle" id="mobileMenuBtn" aria-label="Menú">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
         </div>
 
-        <!-- Menú Móvil Desplegable -->
-        <div class="mobile-nav-drawer" id="mobileNavDrawer">
-            <a href="#inicio" class="mobile-nav-link">Inicio</a>
-            <a href="#sistema" class="mobile-nav-link">El Sistema</a>
-            <a href="#como-funciona" class="mobile-nav-link">¿Cómo Funciona?</a>
-            <a href="#modulos" class="mobile-nav-link">Módulos</a>
-            <a href="#ejercicios" class="mobile-nav-link">Ejercicios</a>
-            <a href="#beneficios" class="mobile-nav-link">Beneficios</a>
-            <div class="mobile-drawer-btns">
-                <button type="button" onclick="instalarPWA()" class="btn" style="width: 100%; background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.5); font-size: 0.95rem; padding: 11px; margin-bottom: 8px;">
-                    <i class="fa-solid fa-mobile-screen-button"></i> Instalar App en el Celular
-                </button>
-                <a href="login.html" class="btn-landing-login" style="width: 100%; text-align: center;">Iniciar Sesión</a>
-                <a href="login.html?mode=register" class="btn-landing-cta" style="width: 100%; text-align: center;">Registrarse</a>
+        <!-- Menú Móvil -->
+        <div class="s4-mobile-menu" id="mobileNavDrawer">
+            <a href="#demo-ia" style="text-decoration:none; color:var(--s4-text); font-weight:700;">🎯 Probar Demo IA en Vivo</a>
+            <a href="#plataforma" style="text-decoration:none; color:var(--s4-text-2); font-weight:600;">Tecnología Clínica</a>
+            <a href="#planes" style="text-decoration:none; color:var(--s4-text-2); font-weight:600;">Planes para Fisioterapeutas</a>
+            <a href="biblioteca.html" style="text-decoration:none; color:var(--s4-text-2); font-weight:600;">Biblioteca Biomecánica</a>
+            <a href="#faq" style="text-decoration:none; color:var(--s4-text-2); font-weight:600;">Preguntas Frecuentes</a>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 8px;">
+                <a href="login.html" class="s4-btn-secondary" style="justify-content:center; padding: 11px;">Entrar</a>
+                <a href="login.html?mode=register" class="s4-btn-primary" style="justify-content:center; padding: 11px;">Crear Cuenta</a>
             </div>
+            <button type="button" onclick="instalarPWA()" class="s4-btn-secondary" style="justify-content:center; padding: 11px; color: var(--s4-success) !important;">
+                <i class="fa-solid fa-mobile-screen-button"></i> Instalar App en mi Teléfono
+            </button>
         </div>
     </header>
 
     <!-- =========================================
-         HERO SECTION (PORTADA PRINCIPAL)
+         HERO COMERCIAL B2B / B2C
          ========================================= -->
-    <section id="inicio" class="hero-section">
-        <div class="hero-bg-glow"></div>
-        <div class="hero-container">
-            
-            <div class="hero-content">
-                <div class="hero-badge">
+    <section class="s4-hero">
+        <div class="s4-hero-grid">
+            <div>
+                <div class="s4-pill-eyebrow">
                     <span class="pulse-dot"></span>
-                    <span>Inteligencia Artificial y Visión por Computadora</span>
+                    <span>Software Médico de Tele-Rehabilitación con Visión IA</span>
                 </div>
 
-                <h1 class="hero-title">
-                    Rehabilitación Física Inteligente y <span class="gradient-text">Asistida por IA</span>
+                <h1 class="s4-hero-h1">
+                    Multiplica la recuperación de tus pacientes con <span class="s4-grad-text">Goniometría IA en Vivo</span>
                 </h1>
 
-                <p class="hero-description">
-                    <strong>SIRA</strong> transforma cualquier cámara web en una estación clínica de telerehabilitación. Analiza movimientos articulares en tiempo real, verifica amplitudes y conecta a pacientes con fisioterapeutas sin necesidad de sensores costosos.
+                <p class="s4-hero-lead">
+                    <strong>SIRA</strong> convierte la cámara de cualquier teléfono o computadora en un laboratorio biomecánico. Tus pacientes entrenan guiados por voz y corrección postural en casa; tú recibes curvas de dolor EVA y emites informes PDF con tu logo y firma digital.
                 </p>
 
-                <div class="hero-btn-group">
-                    <a href="login.html" class="btn-hero-primary">
-                        <span>Ingresar a la Plataforma</span>
-                        <i class="fa-solid fa-arrow-right"></i>
+                <div class="s4-cta-row">
+                    <a href="#demo-ia" class="s4-btn-primary">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>Probar Cámara IA Ahora (Sin Registro)</span>
                     </a>
-                    <button type="button" onclick="instalarPWA()" class="btn-hero-secondary" style="background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45); color: #34d399; cursor: pointer;">
-                        <i class="fa-solid fa-mobile-screen-button"></i>
-                        <span>Instalar App Móvil</span>
+                    <a href="login.html?mode=register" class="s4-btn-secondary">
+                        <i class="fa-solid fa-stethoscope"></i>
+                        <span>Soy Fisioterapeuta • Crear Cuenta</span>
+                    </a>
+                </div>
+
+                <!-- Sellos de Confianza -->
+                <div style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 0.84rem; color: var(--s4-muted); font-weight: 600;">
+                    <span><i class="fa-solid fa-circle-check" style="color: var(--s4-success);"></i> Sin sensores ni hardware extra</span>
+                    <span><i class="fa-solid fa-circle-check" style="color: var(--s4-success);"></i> 100% Privado (No graba video)</span>
+                    <span><i class="fa-solid fa-circle-check" style="color: var(--s4-success);"></i> Informes PDF Marca Blanca</span>
+                </div>
+            </div>
+
+            <!-- VENTANA SHOWCASE CLÍNICA -->
+            <div class="s4-showcase-window">
+                <div class="s4-showcase-bar">
+                    <div style="display: flex; gap: 6px;">
+                        <span style="width:10px; height:10px; border-radius:50%; background:#ef4444;"></span>
+                        <span style="width:10px; height:10px; border-radius:50%; background:#f59e0b;"></span>
+                        <span style="width:10px; height:10px; border-radius:50%; background:#10b981;"></span>
+                    </div>
+                    <span><i class="fa-solid fa-bolt" style="color:var(--s4-primary);"></i> TELEMETRÍA BIOMECÁNICA 30 FPS</span>
+                    <span style="color: var(--s4-success);">● EN VIVO</span>
+                </div>
+
+                <div style="padding: 24px;">
+                    <!-- Simulación de Panel Clínico -->
+                    <div style="background: linear-gradient(135deg, #0b1322 0%, #0f172a 100%); border-radius: 18px; padding: 20px; color: #f8fafc; position: relative; margin-bottom: 16px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 14px;">
+                            <div>
+                                <span style="font-size:0.7rem; color:#94a3b8; text-transform:uppercase; font-weight:700;">Protocolo Activo • Lado Derecho</span>
+                                <div style="font-size:1.05rem; font-weight:800;">Abducción Gleno-Humeral (Hombro)</div>
+                            </div>
+                            <span style="background:rgba(16,185,129,0.2); color:#34d399; border:1px solid rgba(16,185,129,0.4); padding:4px 10px; border-radius:999px; font-size:0.72rem; font-weight:800;">
+                                Postura Alineada ✓
+                            </span>
+                        </div>
+
+                        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px;">
+                            <div style="background:rgba(255,255,255,0.06); border-radius:12px; padding:12px; text-align:center;">
+                                <span style="font-size:0.7rem; color:#94a3b8; display:block;">ÁNGULO ROM</span>
+                                <strong style="font-size:1.55rem; color:#38bdf8; font-family:monospace;">86°</strong>
+                            </div>
+                            <div style="background:rgba(255,255,255,0.06); border-radius:12px; padding:12px; text-align:center;">
+                                <span style="font-size:0.7rem; color:#94a3b8; display:block;">DOSIS</span>
+                                <strong style="font-size:1.55rem; color:#34d399;">12<span style="font-size:0.9rem; color:#64748b;">/15</span></strong>
+                            </div>
+                            <div style="background:rgba(255,255,255,0.06); border-radius:12px; padding:12px; text-align:center;">
+                                <span style="font-size:0.7rem; color:#94a3b8; display:block;">DOLOR EVA</span>
+                                <strong style="font-size:1.55rem; color:#fbbf24;">2<span style="font-size:0.9rem; color:#64748b;">/10</span></strong>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 14px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.28); border-radius:10px; padding:9px 12px; font-size:0.8rem; color:#bae6fd; display:flex; align-items:center; gap:8px;">
+                            <i class="fa-solid fa-volume-high"></i>
+                            <span>Asistente de Voz: <em>"Excelente amplitud, desciende con control..."</em></span>
+                        </div>
+                    </div>
+
+                    <!-- Mini preview de Reporte Marca Blanca -->
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border-radius:14px; background:var(--s4-surface-2); border:1px solid var(--s4-border);">
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <div style="width:40px; height:40px; border-radius:10px; background:var(--s4-danger-soft); color:var(--s4-danger); display:flex; align-items:center; justify-content:center; font-size:1.15rem;">
+                                <i class="fa-solid fa-file-pdf"></i>
+                            </div>
+                            <div>
+                                <strong style="font-size:0.88rem; display:block; color:var(--s4-text);">Informe Clínico PDF Listo</strong>
+                                <span style="font-size:0.76rem; color:var(--s4-muted);">Con logo de tu clínica, escala EVA y firma digital</span>
+                            </div>
+                        </div>
+                        <a href="#demo-ia" style="font-size:0.8rem; font-weight:700; color:var(--s4-primary); text-decoration:none;">
+                            Probar IA <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================
+         SECCIÓN ESTRELLA: DEMO IA EN VIVO SIN REGISTRO
+         ========================================= -->
+    <section id="demo-ia" class="s4-section-alt">
+        <div class="s4-section">
+            <div class="s4-section-head">
+                <div class="s4-pill-eyebrow">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Experiencia Interactiva Inmediata
+                </div>
+                <h2>Prueba el Motor Biomecánico en 1 Clic</h2>
+                <p>No necesitas crear una cuenta para comprobar la precisión de SIRA. Elige qué extremidad deseas evaluar, enciende tu cámara y haz 5 repeticiones guiadas por voz.</p>
+
+                <!-- Selector Rápido de Extremidad para la Demo -->
+                <div style="display: inline-flex; align-items: center; gap: 6px; background: var(--s4-surface); border: 1px solid var(--s4-border-strong); padding: 5px; border-radius: 14px; margin-top: 22px;">
+                    <button type="button" id="demoSideRight" onclick="setDemoSide('derecho')" style="background: var(--s4-primary); color: #fff; border: none; padding: 8px 16px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; cursor: pointer;">
+                        👉 Evaluar Lado Derecho
                     </button>
-                    <a href="#como-funciona" class="btn-hero-secondary">
-                        <i class="fa-solid fa-circle-play"></i>
-                        <span>Ver Cómo Funciona</span>
-                    </a>
-                </div>
-
-                <div class="hero-trust-row">
-                    <div class="trust-item">
-                        <i class="fa-solid fa-shield-halved text-primary"></i>
-                        <span>Privacidad en el Navegador</span>
-                    </div>
-                    <div class="trust-item">
-                        <i class="fa-solid fa-bolt text-warning"></i>
-                        <span>Feedback Biomecánico 30 FPS</span>
-                    </div>
-                    <div class="trust-item">
-                        <i class="fa-solid fa-chart-line text-success"></i>
-                        <span>Reportes Clínicos en PDF</span>
-                    </div>
+                    <button type="button" id="demoSideLeft" onclick="setDemoSide('izquierdo')" style="background: transparent; color: var(--s4-muted); border: none; padding: 8px 16px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; cursor: pointer;">
+                        👈 Evaluar Lado Izquierdo
+                    </button>
                 </div>
             </div>
 
-            <!-- MOCKUP VIRTUAL INTERACTIVO DE VISIÓN IA -->
-            <div class="hero-visual">
-                <div class="ai-mockup-frame">
-                    
-                    <!-- Barra de estado del Monitor -->
-                    <div class="mockup-top-bar">
-                        <div class="mockup-dots">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
+            <div class="s4-demo-grid">
+                <!-- Demo 1: Flexión de Codo -->
+                <div class="s4-demo-card">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                            <div style="width:48px; height:48px; border-radius:14px; background:var(--s4-primary-soft); color:var(--s4-primary); display:flex; align-items:center; justify-content:center; font-size:1.35rem;">
+                                <i class="fa-solid fa-dumbbell"></i>
+                            </div>
+                            <span style="font-size:0.74rem; font-weight:800; color:var(--s4-primary); background:var(--s4-primary-soft); padding:4px 10px; border-radius:999px;">45° a 160°</span>
                         </div>
-                        <div class="mockup-stream-title">
-                            <i class="fa-solid fa-camera"></i> LIVE POSE TRACKING • MEDIAPIPE HD
-                        </div>
-                        <div class="mockup-live-indicator">
-                            <span class="live-dot"></span> EN VIVO
-                        </div>
+                        <h3 style="margin:0 0 6px 0; font-size:1.15rem;">Flexión de Codo</h3>
+                        <p style="margin:0; font-size:0.88rem; color:var(--s4-muted); line-height:1.55;">
+                            Evalúa bíceps braquial y articulación húmero-radial con filtro de compensación de tronco.
+                        </p>
                     </div>
-
-                    <!-- Lienzo visual de detección articular -->
-                    <div class="mockup-canvas-area">
-                        <!-- Silueta con esqueleto cibernético -->
-                        <div class="skeleton-visual-wrapper">
-                            <svg class="skeleton-svg" viewBox="0 0 300 360">
-                                <!-- Líneas de articulación (Huesos del cuerpo) -->
-                                <line x1="150" y1="80" x2="150" y2="160" class="bone-line core"></line>
-                                <line x1="150" y1="100" x2="110" y2="150" class="bone-line active-arm"></line>
-                                <line x1="110" y1="150" x2="90" y2="115" class="bone-line active-forearm animate-curl"></line>
-                                <line x1="150" y1="100" x2="190" y2="160" class="bone-line other-arm"></line>
-                                <line x1="190" y1="160" x2="195" y2="215" class="bone-line other-arm"></line>
-                                <line x1="150" y1="160" x2="125" y2="240" class="bone-line leg"></line>
-                                <line x1="125" y1="240" x2="120" y2="330" class="bone-line leg"></line>
-                                <line x1="150" y1="160" x2="175" y2="240" class="bone-line leg"></line>
-                                <line x1="175" y1="240" x2="180" y2="330" class="bone-line leg"></line>
-
-                                <!-- Nodos articulares (Landmarks de MediaPipe) -->
-                                <circle cx="150" cy="55" r="14" class="joint-node head"></circle>
-                                <circle cx="150" cy="100" r="6" class="joint-node"></circle>
-                                <circle cx="110" cy="150" r="7" class="joint-node focus-joint"></circle>
-                                <circle cx="90" cy="115" r="6" class="joint-node focus-hand"></circle>
-                                <circle cx="190" cy="160" r="6" class="joint-node"></circle>
-                                <circle cx="150" cy="160" r="6" class="joint-node"></circle>
-                                <circle cx="125" cy="240" r="6" class="joint-node"></circle>
-                                <circle cx="175" cy="240" r="6" class="joint-node"></circle>
-                            </svg>
-
-                            <!-- Medición angular flotante -->
-                            <div class="angle-floating-hud">
-                                <span class="angle-val">42°</span>
-                                <span class="angle-tag">Flexión Máxima</span>
-                            </div>
-                        </div>
-
-                        <!-- Panel HUD Superior Izquierdo -->
-                        <div class="mockup-hud-stat">
-                            <span class="hud-label">EJERCICIO</span>
-                            <span class="hud-value-highlight">Flexión de Codo</span>
-                            <div class="hud-sub-progress">
-                                <span>Progreso: <strong>8 / 10</strong></span>
-                                <div class="hud-mini-bar">
-                                    <div class="hud-bar-fill" style="width: 80%;"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Feedback Flotante Inferior -->
-                        <div class="mockup-hud-feedback">
-                            <i class="fa-solid fa-circle-check text-success"></i>
-                            <span>¡Rango Óptimo! Mantén la postura</span>
-                        </div>
-
-                        <!-- Card Flotante de Conexión Médica -->
-                        <div class="mockup-floating-doctor">
-                            <div class="dr-avatar-mini">
-                                <i class="fa-solid fa-user-doctor"></i>
-                            </div>
-                            <div class="dr-meta">
-                                <strong>Dr. Fisioterapeuta</strong>
-                                <small>Supervisando en tiempo real</small>
-                            </div>
-                            <span class="badge-online">En Línea</span>
-                        </div>
-                    </div>
-
+                    <button type="button" onclick="lanzarDemoIA('flexion_codo')" class="s4-btn-primary" style="width:100%; justify-content:center; padding:12px;">
+                        <i class="fa-solid fa-video"></i> Probar Flexión Ahora
+                    </button>
                 </div>
-            </div>
 
-        </div>
-    </section>
+                <!-- Demo 2: Elevación Lateral -->
+                <div class="s4-demo-card">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                            <div style="width:48px; height:48px; border-radius:14px; background:var(--s4-warning-soft); color:var(--s4-warning); display:flex; align-items:center; justify-content:center; font-size:1.35rem;">
+                                <i class="fa-solid fa-person-arrow-up-from-line"></i>
+                            </div>
+                            <span style="font-size:0.74rem; font-weight:800; color:var(--s4-warning); background:var(--s4-warning-soft); padding:4px 10px; border-radius:999px;">25° a 90°</span>
+                        </div>
+                        <h3 style="margin:0 0 6px 0; font-size:1.15rem;">Elevación Lateral</h3>
+                        <p style="margin:0; font-size:0.88rem; color:var(--s4-muted); line-height:1.55;">
+                            Mide abducción gleno-humeral en plano coronal previniendo pinzamiento subacromial.
+                        </p>
+                    </div>
+                    <button type="button" onclick="lanzarDemoIA('elevacion_lateral')" class="s4-btn-primary" style="width:100%; justify-content:center; padding:12px;">
+                        <i class="fa-solid fa-video"></i> Probar Hombro Lateral
+                    </button>
+                </div>
 
-    <!-- =========================================
-         BANDA DE INDICADORES Y NÚMEROS CLAVE
-         ========================================= -->
-    <section class="stats-strip">
-        <div class="stats-container">
-            <div class="stat-box">
-                <div class="stat-number">100%</div>
-                <div class="stat-title">Procesamiento Local</div>
-                <div class="stat-desc">El video nunca sale de tu cámara (Edge AI)</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-number">33</div>
-                <div class="stat-title">Articulaciones Rastreadas</div>
-                <div class="stat-desc">Detección biomecánica con Google MediaPipe</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-number">0 $</div>
-                <div class="stat-title">Hardware Adicional</div>
-                <div class="stat-desc">Funciona en laptops, tablets y smartphones</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-number">3</div>
-                <div class="stat-title">Perfiles Integrados</div>
-                <div class="stat-desc">Paciente, Fisioterapeuta y Administrador</div>
+                <!-- Demo 3: Elevación Frontal -->
+                <div class="s4-demo-card">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                            <div style="width:48px; height:48px; border-radius:14px; background:rgba(124,58,237,0.12); color:var(--s4-purple); display:flex; align-items:center; justify-content:center; font-size:1.35rem;">
+                                <i class="fa-solid fa-hand-holding-hand"></i>
+                            </div>
+                            <span style="font-size:0.74rem; font-weight:800; color:var(--s4-purple); background:rgba(124,58,237,0.12); padding:4px 10px; border-radius:999px;">25° a 85°</span>
+                        </div>
+                        <h3 style="margin:0 0 6px 0; font-size:1.15rem;">Elevación Frontal</h3>
+                        <p style="margin:0; font-size:0.88rem; color:var(--s4-muted); line-height:1.55;">
+                            Controla la flexión sagital de deltoides anterior tras cirugías o inmovilizaciones.
+                        </p>
+                    </div>
+                    <button type="button" onclick="lanzarDemoIA('elevacion_frontal')" class="s4-btn-primary" style="width:100%; justify-content:center; padding:12px;">
+                        <i class="fa-solid fa-video"></i> Probar Hombro Frontal
+                    </button>
+                </div>
+
+                <!-- Demo 4: Sentadilla Terapéutica -->
+                <div class="s4-demo-card">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+                            <div style="width:48px; height:48px; border-radius:14px; background:var(--s4-success-soft); color:var(--s4-success); display:flex; align-items:center; justify-content:center; font-size:1.35rem;">
+                                <i class="fa-solid fa-person-walking"></i>
+                            </div>
+                            <span style="font-size:0.74rem; font-weight:800; color:var(--s4-success); background:var(--s4-success-soft); padding:4px 10px; border-radius:999px;">90° a 165°</span>
+                        </div>
+                        <h3 style="margin:0 0 6px 0; font-size:1.15rem;">Sentadilla Terapéutica</h3>
+                        <p style="margin:0; font-size:0.88rem; color:var(--s4-muted); line-height:1.55;">
+                            Monitorea flexo-extensión de rodilla y cadera fortaleciendo cuádriceps con rango seguro.
+                        </p>
+                    </div>
+                    <button type="button" onclick="lanzarDemoIA('sentadilla')" class="s4-btn-primary" style="width:100%; justify-content:center; padding:12px;">
+                        <i class="fa-solid fa-video"></i> Probar Sentadilla IA
+                    </button>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- =========================================
-         SECCIÓN: EL SISTEMA SIRA
+         BENTO GRID: HERRAMIENTAS CLÍNICAS
          ========================================= -->
-    <section id="sistema" class="section-landing">
-        <div class="landing-container">
-            <div class="section-header">
-                <span class="section-badge">Visión Integral</span>
-                <h2 class="section-title">¿Qué es el Sistema SIRA?</h2>
-                <p class="section-subtitle">
-                    SIRA es una plataforma integral de salud digital creada para cerrar la brecha entre la consulta clínica y el hogar del paciente, garantizando que cada ejercicio prescrito se realice con la técnica correcta.
+    <section id="plataforma" class="s4-section">
+        <div class="s4-section-head">
+            <div class="s4-pill-eyebrow">
+                <i class="fa-solid fa-microchip"></i> Ingeniería Clínica Todo-en-Uno
+            </div>
+            <h2>Diseñado para que tu Consultorio Destaque</h2>
+            <p>Ahorra horas de papeleo, ofrece un servicio innovador de tele-rehabilitación y demuestra resultados objetivos ante médicos traumatólogos y pacientes.</p>
+        </div>
+
+        <div class="s4-bento-grid">
+            <div class="s4-bento-card s4-bento-wide">
+                <div style="width:46px; height:46px; border-radius:12px; background:var(--s4-primary-soft); color:var(--s4-primary); display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:16px;">
+                    <i class="fa-solid fa-file-signature"></i>
+                </div>
+                <h3 style="margin:0 0 8px 0; font-size:1.3rem;">Informes Médicos PDF Marca Blanca con tu Firma Digital</h3>
+                <p style="margin:0; color:var(--s4-muted); line-height:1.65;">
+                    Personaliza SIRA con el logotipo de tu unidad de rehabilitación, tu registro MPPS/colegiatura y dibuja tu firma digital en pantalla. Con un solo clic descargas un informe clínico formal con barra gráfica de dolor EVA e historial evolutivo listo para entregar al paciente o médico referente.
                 </p>
             </div>
 
-            <div class="features-grid">
-                
-                <div class="feature-card">
-                    <div class="feature-icon icon-blue">
-                        <i class="fa-solid fa-eye"></i>
-                    </div>
-                    <h3>Visión Artificial en Vivo</h3>
-                    <p>Calcula ángulos de articulación (hombros, codos, cadera) en tiempo real para contar repeticiones y corregir posturas de inmediato.</p>
+            <div class="s4-bento-card">
+                <div style="width:46px; height:46px; border-radius:12px; background:var(--s4-danger-soft); color:var(--s4-danger); display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:16px;">
+                    <i class="fa-solid fa-user-shield"></i>
                 </div>
+                <h3 style="margin:0 0 8px 0; font-size:1.2rem;">Detector Anti-Trampas</h3>
+                <p style="margin:0; color:var(--s4-muted); line-height:1.6;">
+                    Si el paciente inclina el torso para compensar falta de fuerza, SIRA bloquea el conteo y corrige su postura por voz al instante.
+                </p>
+            </div>
 
-                <div class="feature-card">
-                    <div class="feature-icon icon-green">
-                        <i class="fa-solid fa-heart-pulse"></i>
-                    </div>
-                    <h3>Evaluación del Dolor (EVA)</h3>
-                    <p>Al concluir cada serie, el paciente califica su nivel de dolor en escala de 1 a 10, aportando datos de evolución al especialista.</p>
+            <div class="s4-bento-card">
+                <div style="width:46px; height:46px; border-radius:12px; background:var(--s4-warning-soft); color:var(--s4-warning); display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:16px;">
+                    <i class="fa-solid fa-chart-line"></i>
                 </div>
+                <h3 style="margin:0 0 8px 0; font-size:1.2rem;">Curva Dual: Fuerza vs. EVA</h3>
+                <p style="margin:0; color:var(--s4-muted); line-height:1.6;">
+                    Visualiza en una misma gráfica cómo aumentan las repeticiones logradas mientras disminuye el dolor articular sesión tras sesión.
+                </p>
+            </div>
 
-                <div class="feature-card">
-                    <div class="feature-icon icon-purple">
-                        <i class="fa-solid fa-file-medical"></i>
-                    </div>
-                    <h3>Expedientes e Informes PDF</h3>
-                    <p>Generación instantánea de reportes clínicos en PDF y analítica histórica de cumplimiento para sustentar el alta terapéutica.</p>
+            <div class="s4-bento-card s4-bento-wide">
+                <div style="width:46px; height:46px; border-radius:12px; background:var(--s4-success-soft); color:var(--s4-success); display:flex; align-items:center; justify-content:center; font-size:1.3rem; margin-bottom:16px;">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
                 </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon icon-orange">
-                        <i class="fa-brands fa-whatsapp"></i>
-                    </div>
-                    <h3>Telemetría y WhatsApp</h3>
-                    <p>Comunicación ágil entre doctor y paciente mediante enlaces directos a WhatsApp para felicitar progresos o ajustar dosis terapéuticas.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon icon-cyan">
-                        <i class="fa-solid fa-book-medical"></i>
-                    </div>
-                    <h3>Biblioteca de Tutoriales</h3>
-                    <p>Guías visuales paso a paso con videos explicativos e instrucciones claras sobre postura, respiración y ángulos meta.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon icon-red">
-                        <i class="fa-solid fa-shield-virus"></i>
-                    </div>
-                    <h3>Auditoría y Bitácora</h3>
-                    <p>Registro inmutable de todas las acciones del sistema para garantizar trazabilidad médica, seguridad y control administrativo.</p>
-                </div>
-
+                <h3 style="margin:0 0 8px 0; font-size:1.3rem;">App Móvil Instalable (iOS y Android) + Seguimiento por WhatsApp</h3>
+                <p style="margin:0; color:var(--s4-muted); line-height:1.65;">
+                    Tus pacientes instalan SIRA en su celular en 1 toque sin pasar por tiendas ni pagar descargas. Al terminar cada rutina recibes una notificación inmediata y puedes felicitarlos o ajustar su carga por WhatsApp directo desde tu estación clínica.
+                </p>
             </div>
         </div>
     </section>
 
     <!-- =========================================
-         SECCIÓN: ¿CÓMO FUNCIONA? (PASO A PASO)
+         COMPARATIVA CLÍNICA
          ========================================= -->
-    <section id="como-funciona" class="section-landing section-darker">
-        <div class="landing-container">
-            <div class="section-header">
-                <span class="section-badge">Metodología Clínica</span>
-                <h2 class="section-title">El Flujo de Rehabilitación Inteligente</h2>
-                <p class="section-subtitle">Diseñado para que tanto especialistas como pacientes disfruten de una experiencia intuitiva y sin fricción.</p>
+    <section id="comparativa" class="s4-section-alt">
+        <div class="s4-section">
+            <div class="s4-section-head">
+                <h2>Terapia Tradicional en Casa vs. SIRA AI</h2>
+                <p>El 70% de los pacientes abandonan sus ejercicios domiciliarios cuando no tienen guía ni retroalimentación.</p>
             </div>
 
-            <div class="workflow-steps">
-                
-                <div class="workflow-step-card">
-                    <div class="step-badge-number">1</div>
-                    <div class="step-icon-wrap">
-                        <i class="fa-solid fa-user-doctor"></i>
-                    </div>
-                    <h3>1. Prescripción Médica</h3>
-                    <p>El fisioterapeuta selecciona al paciente en su panel, escoge el ejercicio terapéutico adecuado y define la meta de repeticiones.</p>
-                </div>
-
-                <div class="workflow-arrow">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
-
-                <div class="workflow-step-card">
-                    <div class="step-badge-number">2</div>
-                    <div class="step-icon-wrap">
-                        <i class="fa-solid fa-video"></i>
-                    </div>
-                    <h3>2. Ejecución Asistida</h3>
-                    <p>El paciente enciende su cámara. SIRA detecta los puntos articulares, valida la amplitud de movimiento y cuenta cada repetición válida.</p>
-                </div>
-
-                <div class="workflow-arrow">
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
-
-                <div class="workflow-step-card">
-                    <div class="step-badge-number">3</div>
-                    <div class="step-icon-wrap">
-                        <i class="fa-solid fa-chart-pie"></i>
-                    </div>
-                    <h3>3. Telemetría y Evolución</h3>
-                    <p>Se almacena la sesión, el paciente indica su percepción de dolor y el médico recibe las gráficas de evolución al instante.</p>
-                </div>
-
+            <div class="pro-table-wrapper" style="max-width: 960px; margin: 0 auto; border-radius: 20px;">
+                <table class="pro-table">
+                    <thead>
+                        <tr>
+                            <th>Criterio Clínico</th>
+                            <th>Hoja Impresa / Videos Comunes</th>
+                            <th style="color: var(--s4-primary) !important;">Plataforma SIRA HealthTech</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Ejecución en Casa</strong></td>
+                            <td style="color: var(--s4-muted) !important;">Sin supervisión; riesgo de mala postura</td>
+                            <td><strong style="color: var(--s4-success) !important;"><i class="fa-solid fa-check"></i> Goniometría 30 FPS + Guía por Voz</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Control de Dolor (EVA)</strong></td>
+                            <td style="color: var(--s4-muted) !important;">El paciente lo olvida al llegar a consulta</td>
+                            <td><strong style="color: var(--s4-success) !important;"><i class="fa-solid fa-check"></i> Registrado al instante tras cada sesión</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Informes Médicos</strong></td>
+                            <td style="color: var(--s4-muted) !important;">Redacción manual lenta en Word</td>
+                            <td><strong style="color: var(--s4-success) !important;"><i class="fa-solid fa-check"></i> PDF Marca Blanca en 1 clic con tu firma</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Nuevos Ingresos</strong></td>
+                            <td style="color: var(--s4-muted) !important;">Limitado a horas presenciales en camilla</td>
+                            <td><strong style="color: var(--s4-success) !important;"><i class="fa-solid fa-check"></i> Cobra planes mensuales de tele-rehabilitación</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </section>
 
     <!-- =========================================
-         SECCIÓN: MÓDULOS DEL SISTEMA (ROLES)
+         PLANES COMERCIALES PARA FISIOTERAPEUTAS
          ========================================= -->
-    <section id="modulos" class="section-landing">
-        <div class="landing-container">
-            <div class="section-header">
-                <span class="section-badge">Experiencia Especializada</span>
-                <h2 class="section-title">Tres Módulos, Un Solo Ecosistema</h2>
-                <p class="section-subtitle">Cada perfil cuenta con herramientas optimizadas para sus responsabilidades.</p>
+    <section id="planes" class="s4-section">
+        <div class="s4-section-head">
+            <div class="s4-pill-eyebrow">
+                <i class="fa-solid fa-tags"></i> Retorno de Inversión Desde el Primer Paciente
             </div>
-
-            <div class="roles-showcase-grid">
-                
-                <!-- Tarjeta Paciente -->
-                <div class="role-box">
-                    <div class="role-header">
-                        <div class="role-avatar patient-av">
-                            <i class="fa-solid fa-user"></i>
-                        </div>
-                        <div>
-                            <h3>Portal del Paciente</h3>
-                            <span class="role-pill">Para quien se rehabilita</span>
-                        </div>
-                    </div>
-                    <ul class="role-features-list">
-                        <li><i class="fa-solid fa-circle-check"></i> Directorio de fisioterapeutas disponibles.</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Bandeja de ejercicios pendientes asignados.</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Monitor interactivo con cámara y HUD en tiempo real.</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Registro de nivel de dolor post-ejercicio.</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Guía y biblioteca con videos instructivos.</li>
-                    </ul>
-                    <a href="login.html" class="role-btn-link">Acceder como Paciente <i class="fa-solid fa-angle-right"></i></a>
-                </div>
-
-                <!-- Tarjeta Doctor -->
-                <div class="role-box featured-role">
-                    <div class="popular-ribbon">Módulo Clínico</div>
-                    <div class="role-header">
-                        <div class="role-avatar doctor-av">
-                            <i class="fa-solid fa-user-doctor"></i>
-                        </div>
-                        <div>
-                            <h3>Panel Fisioterapeuta</h3>
-                            <span class="role-pill">Para especialistas</span>
-                        </div>
-                    </div>
-                    <ul class="role-features-list">
-                        <li><i class="fa-solid fa-circle-check"></i> Recepción y gestión de solicitudes de pacientes.</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Asignación personalizada de rutinas y metas.</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Gráficas de rendimiento temporal con Chart.js.</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Exportación de reportes clínicos oficiales en PDF.</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Botón de seguimiento instantáneo por WhatsApp.</li>
-                    </ul>
-                    <a href="login.html" class="role-btn-link">Acceder como Terapeuta <i class="fa-solid fa-angle-right"></i></a>
-                </div>
-
-                <!-- Tarjeta Administrador -->
-                <div class="role-box">
-                    <div class="role-header">
-                        <div class="role-avatar admin-av">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <div>
-                            <h3>Panel Administrador</h3>
-                            <span class="role-pill">Gobernanza del Sistema</span>
-                        </div>
-                    </div>
-                    <ul class="role-features-list">
-                        <li><i class="fa-solid fa-circle-check"></i> Gestión y cambio de roles (Doctor / Paciente).</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Bloqueo y desbloqueo de usuarios con auditoría.</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Restablecimiento de credenciales de acceso.</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Bitácora inmutable de eventos con filtro por fechas.</li>
-                        <li><i class="fa-solid fa-circle-check"></i> Métricas globales de rutinas y adopción clínica.</li>
-                    </ul>
-                    <a href="login.html" class="role-btn-link">Acceder como Admin <i class="fa-solid fa-angle-right"></i></a>
-                </div>
-
-            </div>
+            <h2>Planes para Fisioterapeutas y Clínicas</h2>
+            <p>Con el valor de una sola consulta privada al mes cubres toda tu plataforma tecnológica. Los pacientes vinculados a ti entran 100% gratis.</p>
         </div>
-    </section>
 
-    <!-- =========================================
-         SECCIÓN: CATÁLOGO DE EJERCICIOS
-         ========================================= -->
-    <section id="ejercicios" class="section-landing section-darker">
-        <div class="landing-container">
-            <div class="section-header">
-                <span class="section-badge">Biomecánica Computacional</span>
-                <h2 class="section-title">Ejercicios Integrados con IA</h2>
-                <p class="section-subtitle">Medición milimétrica de ángulos articulares para prevenir sobrecargas y asegurar la técnica adecuada.</p>
+        <div class="s4-pricing-grid">
+            <!-- Plan 1 -->
+            <div class="s4-price-card">
+                <div>
+                    <span style="font-size:0.78rem; font-weight:800; text-transform:uppercase; color:var(--s4-muted);">Fisioterapeuta Independiente</span>
+                    <div style="margin: 16px 0 8px 0; display:flex; align-items:baseline; gap:6px;">
+                        <span class="s4-price-amount">$25</span>
+                        <span style="color:var(--s4-muted); font-weight:600;">/ mes</span>
+                    </div>
+                    <p style="color:var(--s4-muted); font-size:0.88rem; margin:0 0 22px 0;">Ideal para especialistas que inician su consulta remota asistida.</p>
+
+                    <ul style="list-style:none; padding:0; margin:0 0 26px 0; display:flex; flex-direction:column; gap:11px; font-size:0.9rem; color:var(--s4-text-2);">
+                        <li><i class="fa-solid fa-check" style="color:var(--s4-success); margin-right:8px;"></i> Hasta 15 pacientes activos</li>
+                        <li><i class="fa-solid fa-check" style="color:var(--s4-success); margin-right:8px;"></i> 4 protocolos IA bilaterales + Voz</li>
+                        <li><i class="fa-solid fa-check" style="color:var(--s4-success); margin-right:8px;"></i> Gráfica de evolución y dolor EVA</li>
+                        <li><i class="fa-solid fa-check" style="color:var(--s4-success); margin-right:8px;"></i> App móvil PWA para tus pacientes</li>
+                    </ul>
+                </div>
+                <a href="login.html?mode=register" class="s4-btn-secondary" style="width:100%; justify-content:center;">
+                    Comenzar Prueba Gratis
+                </a>
             </div>
 
-            <div class="exercises-landing-grid">
-                
-                <div class="exercise-landing-card">
-                    <div class="exercise-media-placeholder">
-                        <div class="exercise-badge-corner">Bíceps / Codo</div>
-                        <i class="fa-solid fa-dumbbell"></i>
-                        <div class="angle-demo-pill">Rango: 45° a 160°</div>
-                    </div>
-                    <div class="exercise-body">
-                        <h3>Flexión de Codo</h3>
-                        <p>Analiza el ángulo formado entre hombro, codo y muñeca. Exige una extensión completa inicial (>160°) y una flexión concéntrica cerrada (<45°) para sumar la repetición.</p>
-                        <div class="exercise-tags">
-                            <span><i class="fa-solid fa-bone"></i> Húmero-Radial</span>
-                            <span><i class="fa-solid fa-check"></i> Anti-Trampas</span>
-                        </div>
-                    </div>
+            <!-- Plan 2: Destacado -->
+            <div class="s4-price-card featured">
+                <div style="position:absolute; top:-13px; right:24px; background:var(--s4-grad); color:#fff; font-size:0.72rem; font-weight:800; padding:4px 12px; border-radius:999px; text-transform:uppercase;">
+                    Más Elegido
                 </div>
+                <div>
+                    <span style="font-size:0.78rem; font-weight:800; text-transform:uppercase; color:var(--s4-primary);">Especialista Pro • Marca Blanca</span>
+                    <div style="margin: 16px 0 8px 0; display:flex; align-items:baseline; gap:6px;">
+                        <span class="s4-price-amount">$40</span>
+                        <span style="color:var(--s4-muted); font-weight:600;">/ mes</span>
+                    </div>
+                    <p style="color:var(--s4-muted); font-size:0.88rem; margin:0 0 22px 0;">Potencia la imagen de tu consultorio con informes firmados y pacientes ilimitados.</p>
 
-                <div class="exercise-landing-card">
-                    <div class="exercise-media-placeholder">
-                        <div class="exercise-badge-corner">Hombro / Abducción</div>
-                        <i class="fa-solid fa-person-walking"></i>
-                        <div class="angle-demo-pill">Rango: 25° a 75°+</div>
-                    </div>
-                    <div class="exercise-body">
-                        <h3>Elevación Lateral</h3>
-                        <p>Monitorea la abducción en la articulación gleno-humeral evaluando el ángulo entre cadera, hombro y codo. Asegura que el brazo alcance la horizontal sin sobrepasar el hombro.</p>
-                        <div class="exercise-tags">
-                            <span><i class="fa-solid fa-bone"></i> Deltoides</span>
-                            <span><i class="fa-solid fa-check"></i> Postura de Torso</span>
-                        </div>
-                    </div>
+                    <ul style="list-style:none; padding:0; margin:0 0 26px 0; display:flex; flex-direction:column; gap:11px; font-size:0.9rem; color:var(--s4-text-2);">
+                        <li><i class="fa-solid fa-check" style="color:var(--s4-success); margin-right:8px;"></i> <strong>Pacientes activos ilimitados</strong></li>
+                        <li><i class="fa-solid fa-check" style="color:var(--s4-success); margin-right:8px;"></i> <strong>Reportes PDF con tu Logo y Firma Digital</strong></li>
+                        <li><i class="fa-solid fa-check" style="color:var(--s4-success); margin-right:8px;"></i> Membrete con tu MPPS y Especialidad</li>
+                        <li><i class="fa-solid fa-check" style="color:var(--s4-success); margin-right:8px;"></i> Seguimiento 1-clic por WhatsApp</li>
+                        <li><i class="fa-solid fa-check" style="color:var(--s4-success); margin-right:8px;"></i> Soporte técnico prioritario</li>
+                    </ul>
                 </div>
-
+                <a href="login.html?mode=register" class="s4-btn-primary" style="width:100%; justify-content:center;">
+                    Activar 14 Días Gratis
+                </a>
             </div>
 
-            <div style="text-align: center; margin-top: 40px;">
-                <a href="biblioteca.html" class="btn-outline-primary">
-                    <i class="fa-solid fa-book-open"></i> Explorar Biblioteca Completa de Tutoriales
+            <!-- Plan 3 -->
+            <div class="s4-price-card">
+                <div>
+                    <span style="font-size:0.78rem; font-weight:800; text-transform:uppercase; color:var(--s4-muted);">Unidad / Clínica de Rehabilitación</span>
+                    <div style="margin: 16px 0 8px 0; display:flex; align-items:baseline; gap:6px;">
+                        <span class="s4-price-amount">$95</span>
+                        <span style="color:var(--s4-muted); font-weight:600;">/ mes</span>
+                    </div>
+                    <p style="color:var(--s4-muted); font-size:0.88rem; margin:0 0 22px 0;">Para centros médicos con múltiples fisioterapeutas bajo una misma marca.</p>
+
+                    <ul style="list-style:none; padding:0; margin:0 0 26px 0; display:flex; flex-direction:column; gap:11px; font-size:0.9rem; color:var(--s4-text-2);">
+                        <li><i class="fa-solid fa-check" style="color:var(--s4-success); margin-right:8px;"></i> Hasta 5 cuentas de especialistas</li>
+                        <li><i class="fa-solid fa-check" style="color:var(--s4-success); margin-right:8px;"></i> Pacientes y reportes PDF ilimitados</li>
+                        <li><i class="fa-solid fa-check" style="color:var(--s4-success); margin-right:8px;"></i> Identidad institucional unificada</li>
+                        <li><i class="fa-solid fa-check" style="color:var(--s4-success); margin-right:8px;"></i> Capacitación inicial para tu equipo</li>
+                    </ul>
+                </div>
+                <a href="login.html?mode=register" class="s4-btn-secondary" style="width:100%; justify-content:center;">
+                    Solicitar Acceso Clínica
                 </a>
             </div>
         </div>
     </section>
 
     <!-- =========================================
-         SECCIÓN: BENEFICIOS
+         PREGUNTAS FRECUENTES (FAQ)
          ========================================= -->
-    <section id="beneficios" class="section-landing">
-        <div class="landing-container">
-            <div class="section-header">
-                <span class="section-badge">Impacto Transformador</span>
-                <h2 class="section-title">¿Por qué Elegir SIRA?</h2>
-                <p class="section-subtitle">Beneficios clínicos y operativos frente a las terapias tradicionales domiciliarias no supervisadas.</p>
+    <section id="faq" class="s4-section-alt">
+        <div class="s4-section" style="max-width: 860px;">
+            <div class="s4-section-head">
+                <h2>Preguntas Frecuentes</h2>
+                <p>Todo lo que necesitas saber antes de incorporar SIRA en tu consulta.</p>
             </div>
 
-            <div class="benefits-grid">
-                <div class="benefit-card">
-                    <div class="benefit-number">01</div>
-                    <h3>Adherencia al Tratamiento</h3>
-                    <p>Los pacientes que reciben retroalimentación visual en vivo y gamificación completan hasta un 65% más de sus rutinas prescritas.</p>
+            <div class="faq-item open">
+                <button type="button" class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                    <span>¿Mis pacientes necesitan comprar sensores o descargar algo de tiendas de pago?</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    No. SIRA funciona directamente desde cualquier teléfono Android, iPhone, tablet o laptop con cámara. Además, cuenta con tecnología PWA para que el paciente agregue el ícono de SIRA a su pantalla de inicio gratis en un segundo.
                 </div>
+            </div>
 
-                <div class="benefit-card">
-                    <div class="benefit-number">02</div>
-                    <h3>Datos Clínicos Objetivos</h3>
-                    <p>Sustituye el tradicional *"creo que hice 10"* por registros fidedignos con fecha, hora, repeticiones completadas y nivel de dolor reportado.</p>
+            <div class="faq-item">
+                <button type="button" class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                    <span>¿Se graban o suben a internet los videos de la cámara del paciente?</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    Jamás. Todo el cálculo trigonométrico del esqueleto ocurre localmente dentro del dispositivo del paciente a 30 cuadros por segundo. Solo se guardan las repeticiones logradas y la calificación de dolor EVA, garantizando privacidad médica absoluta.
                 </div>
+            </div>
 
-                <div class="benefit-card">
-                    <div class="benefit-number">03</div>
-                    <h3>Inclusión y Accesibilidad</h3>
-                    <p>Pacientes en zonas rurales o con movilidad reducida pueden rehabilitarse desde su hogar sin incurrir en traslados costosos.</p>
-                </div>
-
-                <div class="benefit-card">
-                    <div class="benefit-number">04</div>
-                    <h3>Optimización del Tiempo Médico</h3>
-                    <p>El fisioterapeuta atiende a más pacientes simultáneamente al automatizar la supervisión mecánica y recibir alertas de evolución.</p>
+            <div class="faq-item">
+                <button type="button" class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+                    <span>¿Cómo funcionan los pagos de suscripción para fisioterapeutas?</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="faq-answer">
+                    Inicias con acceso inmediato para evaluar la plataforma con tus pacientes. Ofrecemos facilidades de pago locales e internacionales sin comisiones ocultas (Pago Móvil, Zelle, USDT Binance y transferencia directa).
                 </div>
             </div>
         </div>
     </section>
 
     <!-- =========================================
-         BANNER FINAL DE LLAMADA A LA ACCIÓN (CTA)
+         FOOTER COMERCIAL LIMPIO
          ========================================= -->
-    <section class="landing-cta-banner">
-        <div class="landing-container">
-            <div class="cta-banner-content">
-                <h2>¿Listo para revolucionar tu rehabilitación física?</h2>
-                <p>Accede ahora al sistema SIRA y comienza a disfrutar del monitoreo inteligente con visión por computadora.</p>
-                <div class="cta-banner-buttons">
-                    <a href="login.html" class="btn-hero-primary" style="padding: 16px 36px; font-size: 1.1rem;">
-                        <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión en SIRA
-                    </a>
-                    <a href="login.html?mode=register" class="btn-hero-secondary" style="padding: 16px 36px; font-size: 1.1rem;">
-                        <i class="fa-solid fa-user-plus"></i> Crear Cuenta Gratuita
-                    </a>
+    <footer style="background: var(--s4-surface); border-top: 1px solid var(--s4-border); padding: 48px 24px 32px 24px;">
+        <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; padding-bottom: 28px; border-bottom: 1px solid var(--s4-border);">
+            <div style="max-width: 360px;">
+                <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px;">
+                    <img src="img/logo-sira.png.png" alt="SIRA" style="height: 38px;">
+                    <strong style="font-size: 1.2rem; color: var(--s4-text);">SIRA HealthTech</strong>
+                </div>
+                <p style="margin:0; font-size:0.88rem; color:var(--s4-muted); line-height:1.6;">
+                    Plataforma inteligente de tele-rehabilitación física, goniometría computacional y gestión clínica para especialistas modernos.
+                </p>
+            </div>
+
+            <div style="display:flex; gap:48px; flex-wrap:wrap;">
+                <div>
+                    <strong style="display:block; margin-bottom:10px; font-size:0.85rem; text-transform:uppercase; color:var(--s4-text);">Producto</strong>
+                    <div style="display:flex; flex-direction:column; gap:8px; font-size:0.88rem;">
+                        <a href="#demo-ia" style="color:var(--s4-muted); text-decoration:none;">Demo IA en Vivo</a>
+                        <a href="biblioteca.html" style="color:var(--s4-muted); text-decoration:none;">Biblioteca Biomecánica</a>
+                        <a href="#planes" style="color:var(--s4-muted); text-decoration:none;">Planes y Precios</a>
+                    </div>
+                </div>
+                <div>
+                    <strong style="display:block; margin-bottom:10px; font-size:0.85rem; text-transform:uppercase; color:var(--s4-text);">Acceso</strong>
+                    <div style="display:flex; flex-direction:column; gap:8px; font-size:0.88rem;">
+                        <a href="login.html" style="color:var(--s4-muted); text-decoration:none;">Iniciar Sesión</a>
+                        <a href="login.html?mode=register" style="color:var(--s4-muted); text-decoration:none;">Registrar Consultorio</a>
+                        <a href="#" onclick="instalarPWA(); return false;" style="color:var(--s4-muted); text-decoration:none;">Descargar App PWA</a>
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- =========================================
-         PIE DE PÁGINA (FOOTER)
-         ========================================= -->
-    <footer class="landing-footer">
-        <div class="landing-container">
-            <div class="footer-grid">
-                
-                <div class="footer-col-main">
-                    <div class="landing-brand" style="margin-bottom: 15px;">
-                        <img src="img/logo-sira.png.png" alt="Logo SIRA" style="height: 50px; width: auto;">
-                        <div class="landing-brand-text">
-                            <span class="brand-title">SIRA</span>
-                            <span class="brand-sub">TeleRehab AI</span>
-                        </div>
-                    </div>
-                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; max-width: 380px;">
-                        Sistema Inteligente De Rehabilitación Asistida. Proyecto de innovación en salud digital para la supervisión y optimización de terapias físicas mediante visión artificial.
-                    </p>
-                    <div class="footer-social-links">
-                        <span class="badge-academico"><i class="fa-solid fa-graduation-cap"></i> Proyecto de Diplomado</span>
-                    </div>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Navegación</h4>
-                    <ul>
-                        <li><a href="#inicio">Inicio</a></li>
-                        <li><a href="#sistema">El Sistema</a></li>
-                        <li><a href="#como-funciona">¿Cómo Funciona?</a></li>
-                        <li><a href="#modulos">Módulos</a></li>
-                        <li><a href="#ejercicios">Ejercicios</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Plataforma</h4>
-                    <ul>
-                        <li><a href="login.html">Iniciar Sesión</a></li>
-                        <li><a href="login.html?mode=register">Crear Cuenta</a></li>
-                        <li><a href="biblioteca.html">Biblioteca de Ejercicios</a></li>
-                        <li><a href="Diccionario_Real.html">Diccionario de Datos</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Seguridad y Privacidad</h4>
-                    <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.5;">
-                        <i class="fa-solid fa-lock text-primary"></i> Las imágenes de cámara no son grabadas ni transmitidas a servidores. El cálculo del esqueleto se procesa íntegramente en tu navegador.
-                    </p>
-                </div>
-
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 SIRA - Sistema Inteligente De Rehabilitación Asistida. Todos los derechos reservados.</p>
-                <div class="footer-credits">
-                    Tecnología: Google MediaPipe • Firebase • Chart.js
-                </div>
-            </div>
+        <div style="max-width: 1240px; margin: 20px auto 0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; font-size:0.82rem; color:var(--s4-muted); gap:10px;">
+            <span>&copy; 2026 SIRA HealthTech. Todos los derechos reservados.</span>
+            <span>Visión Biomecánica 30 FPS • Privacidad Clínica Encriptada</span>
         </div>
     </footer>
 
-    <!-- Script para navegación móvil y comportamiento interactivo -->
     <script>
+        let selectedDemoSide = 'derecho';
+
+        function setDemoSide(side) {
+            selectedDemoSide = side;
+            const btnR = document.getElementById('demoSideRight');
+            const btnL = document.getElementById('demoSideLeft');
+            if (side === 'derecho') {
+                btnR.style.background = 'var(--s4-primary)';
+                btnR.style.color = '#fff';
+                btnL.style.background = 'transparent';
+                btnL.style.color = 'var(--s4-muted)';
+            } else {
+                btnL.style.background = 'var(--s4-primary)';
+                btnL.style.color = '#fff';
+                btnR.style.background = 'transparent';
+                btnR.style.color = 'var(--s4-muted)';
+            }
+        }
+
+        function lanzarDemoIA(ejercicio) {
+            window.location.href = `monitor.html?demo=true&tipo=${ejercicio}&meta=5&lado=${selectedDemoSide}`;
+        }
+
         const mobileBtn = document.getElementById('mobileMenuBtn');
         const mobileDrawer = document.getElementById('mobileNavDrawer');
-
         if (mobileBtn && mobileDrawer) {
             mobileBtn.addEventListener('click', () => {
                 mobileDrawer.classList.toggle('open');
                 const isOpen = mobileDrawer.classList.contains('open');
                 mobileBtn.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
             });
-
-            // Cerrar menú al hacer clic en un enlace
-            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            mobileDrawer.querySelectorAll('a').forEach(link => {
                 link.addEventListener('click', () => {
                     mobileDrawer.classList.remove('open');
                     mobileBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
@@ -648,7 +667,6 @@
         }
     </script>
 
-    <!-- PWA Service Worker & Install Handler -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="js/pwa-install.js" defer></script>
 </body>

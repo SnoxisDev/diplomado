@@ -3,211 +3,322 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIRA - Acceso al Sistema</title>
-    
-    <!-- Metadatos PWA para Móvil (Android & iOS) -->
+    <title>SIRA HealthTech — Acceso a la Plataforma</title>
+
+    <!-- Motor de Tema Dual -->
+    <script src="js/theme.js"></script>
+
+    <!-- Metadatos PWA para Móvil -->
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#0f172a">
+    <meta name="theme-color" content="#0284c7">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="SIRA">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/sira-v4.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
-        /* Ajuste de logo para evitar solapamientos */
-        .auth-logo-clean {
-            height: 65px;
-            width: auto;
-            object-fit: contain;
-            display: block;
-            margin: 0 auto 12px auto;
-            filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.5));
-            transition: transform 0.3s ease;
+        .s4-auth-split {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
         }
-        .auth-logo-clean:hover {
-            transform: scale(1.05);
+
+        .s4-auth-showcase {
+            background: linear-gradient(145deg, #061326 0%, #0a2540 55%, #0d4f5c 100%);
+            color: #f8fafc;
+            padding: 48px 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
         }
+
+        .s4-auth-form-side {
+            background: var(--s4-bg);
+            padding: 28px 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .s4-auth-card {
+            max-width: 440px;
+            width: 100%;
+            margin: auto;
+            background: var(--s4-surface);
+            border: 1px solid var(--s4-border);
+            border-radius: 24px;
+            padding: 34px 32px;
+            box-shadow: var(--s4-shadow-md);
+        }
+
+        .s4-segmented-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--s4-surface-2);
+            border: 1px solid var(--s4-border);
+            padding: 4px;
+            border-radius: 13px;
+            margin-bottom: 24px;
+            gap: 4px;
+        }
+
+        .s4-seg-tab {
+            background: transparent;
+            border: none;
+            color: var(--s4-muted);
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .s4-seg-tab.active {
+            background: var(--s4-surface);
+            color: var(--s4-primary);
+            box-shadow: var(--s4-shadow-sm);
+        }
+
+        .s4-role-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .s4-role-card {
+            background: var(--s4-surface-2);
+            border: 2px solid var(--s4-border);
+            border-radius: 14px;
+            padding: 14px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .s4-role-card.selected-pac {
+            background: var(--s4-primary-soft);
+            border-color: var(--s4-primary-bright);
+        }
+
+        .s4-role-card.selected-doc {
+            background: var(--s4-success-soft);
+            border-color: var(--s4-success);
+        }
+
         .file-warning-banner {
             display: none;
-            background: rgba(245, 158, 11, 0.15);
-            border: 1px solid #f59e0b;
-            color: #fde68a;
-            padding: 12px 16px;
-            border-radius: 10px;
-            font-size: 0.82rem;
-            margin-bottom: 20px;
-            line-height: 1.4;
-            text-align: left;
+            background: var(--s4-warning-soft);
+            border: 1px solid var(--s4-warning);
+            color: var(--s4-warning);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-bottom: 16px;
         }
-        .file-warning-banner strong {
-            color: #fbbf24;
-            display: block;
-            margin-bottom: 4px;
+
+        @media (max-width: 920px) {
+            .s4-auth-split {
+                grid-template-columns: 1fr;
+            }
+            .s4-auth-showcase {
+                display: none;
+            }
+            .s4-auth-form-side {
+                padding: 18px 16px;
+            }
+            .s4-auth-card {
+                padding: 26px 20px;
+            }
         }
     </style>
 </head>
-<body class="auth-page">
+<body>
 
-    <!-- Enlace superior para volver al inicio -->
-    <div class="auth-top-nav" style="display: flex; justify-content: space-between; align-items: center; max-width: 440px; margin: 0 auto 15px auto; padding: 0 10px;">
-        <a href="index.html" class="btn-back-home">
-            <i class="fa-solid fa-arrow-left"></i> Inicio
-        </a>
-        <button type="button" onclick="instalarPWA()" class="btn" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); font-size: 0.8rem; padding: 6px 12px; border-radius: 20px; cursor: pointer;">
-            <i class="fa-solid fa-mobile-screen-button"></i> Instalar App
-        </button>
-    </div>
+    <div class="s4-auth-split">
 
-    <div class="login-container" style="padding: 20px 15px;">
-        <!-- Tarjeta de autenticación -->
-        <div class="login-box modern-auth-box">
-            
-            <!-- Aviso si se abre con file:// en vez de servidor local -->
-            <div id="fileProtocolNotice" class="file-warning-banner">
-                <strong><i class="fa-solid fa-triangle-exclamation"></i> Aviso de Entorno Local:</strong>
-                Has abierto este archivo directamente con <code>file:///</code>. Los navegadores bloquean las peticiones a Firebase bajo este protocolo. Para que la base de datos y el registro funcionen, ábrelo con un servidor local (ej. extensión <strong>Live Server</strong> en VS Code).
-            </div>
-
-            <div class="auth-brand-header">
-                <a href="index.html" style="display: inline-block;">
-                    <img src="img/logo-sira.png.png" alt="Logo SIRA" class="auth-logo-clean">
+        <!-- COLUMNA IZQUIERDA: VITRINA CLÍNICA COMERCIAL -->
+        <aside class="s4-auth-showcase">
+            <div>
+                <a href="index.html" style="display:inline-flex; align-items:center; gap:12px; text-decoration:none; color:#fff;">
+                    <img src="img/logo-sira.png.png" alt="SIRA" style="height: 46px;">
+                    <div>
+                        <strong style="font-size:1.35rem; display:block; line-height:1;">SIRA</strong>
+                        <span style="font-size:0.72rem; color:#38bdf8; letter-spacing:0.08em; font-weight:700; text-transform:uppercase;">Clinical AI Suite</span>
+                    </div>
                 </a>
-                <div>
-                    <span class="auth-brand-badge">
-                        <i class="fa-solid fa-shield-heart"></i> TeleRehab AI
-                    </span>
-                </div>
-                <h1 class="auth-title" id="authMainTitle">Bienvenido a SIRA</h1>
-                <p class="auth-subtitle" id="authMainSubtitle">Sistema Inteligente De Rehabilitación Asistida</p>
             </div>
 
-            <!-- Selector de modo (Iniciar Sesión / Registro) -->
-            <div class="auth-tabs">
-                <button type="button" id="tabLogin" class="auth-tab active" onclick="cambiarModoAuth(false)">
-                    <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión
-                </button>
-                <button type="button" id="tabRegister" class="auth-tab" onclick="cambiarModoAuth(true)">
-                    <i class="fa-solid fa-user-plus"></i> Registrarme
-                </button>
+            <div style="max-width: 470px;">
+                <span style="display:inline-block; background:rgba(56,189,248,0.16); border:1px solid rgba(56,189,248,0.35); color:#7dd3fc; padding:5px 13px; border-radius:999px; font-size:0.78rem; font-weight:700; margin-bottom:18px;">
+                    <i class="fa-solid fa-bolt"></i> Visión Biomecánica en Tiempo Real
+                </span>
+                <h2 style="color:#ffffff !important; font-size:2.15rem; line-height:1.2; margin:0 0 16px 0;">
+                    La nueva estación digital para fisioterapeutas y pacientes.
+                </h2>
+                <p style="color:#cbd5e1; font-size:0.98rem; line-height:1.65; margin:0 0 28px 0;">
+                    Supervisa arcos de movimiento a distancia, evalúa la disminución del dolor con gráficas EVA y genera informes clínicos PDF con el membrete y firma de tu consultorio.
+                </p>
+
+                <div style="background:rgba(255,255,255,0.07); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.12); border-radius:18px; padding:18px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px;">
+                    <div>
+                        <strong style="color:#fff; display:block; font-size:0.94rem;">¿Aún no has probado la cámara IA?</strong>
+                        <span style="color:#94a3b8; font-size:0.8rem;">Haz 5 repeticiones de prueba sin registrarte</span>
+                    </div>
+                    <a href="index.html#demo-ia" style="background:#0ea5e9; color:#fff; text-decoration:none; padding:9px 16px; border-radius:10px; font-size:0.82rem; font-weight:700; white-space:nowrap;">
+                        Probar Demo <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
             </div>
 
-            <form id="authForm" class="auth-form-styled">
-                
-                <!-- Correo -->
-                <div class="input-field-group">
-                    <label for="email"><i class="fa-regular fa-envelope"></i> Correo Electrónico</label>
-                    <div class="input-wrapper">
-                        <input type="email" id="email" placeholder="nombre@ejemplo.com" required autocomplete="email">
-                    </div>
+            <div style="font-size: 0.8rem; color: #94a3b8; display:flex; gap:20px;">
+                <span><i class="fa-solid fa-lock" style="color:#38bdf8;"></i> Procesamiento 100% privado</span>
+                <span><i class="fa-solid fa-mobile-screen" style="color:#34d399;"></i> Compatible con iOS y Android</span>
+            </div>
+        </aside>
+
+        <!-- COLUMNA DERECHA: FORMULARIO DUAL-MODE -->
+        <main class="s4-auth-form-side">
+            <!-- Barra superior -->
+            <div style="display:flex; justify-content:space-between; align-items:center; max-width:520px; width:100%; margin:0 auto 16px auto;">
+                <a href="index.html" class="s4-theme-btn" style="text-decoration:none;">
+                    <i class="fa-solid fa-arrow-left"></i> Inicio
+                </a>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" onclick="instalarPWA()" class="s4-theme-btn" style="color:var(--s4-success);">
+                        <i class="fa-solid fa-mobile-screen-button"></i> App
+                    </button>
+                    <button type="button" class="s4-theme-btn" data-theme-toggle onclick="toggleSiraTheme()">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="s4-auth-card">
+                <div id="fileProtocolNotice" class="file-warning-banner">
+                    <strong><i class="fa-solid fa-triangle-exclamation"></i> Entorno local:</strong>
+                    Abre este proyecto con un servidor local (ej. Live Server) para conectar con Firebase.
                 </div>
 
-                <!-- Contraseña -->
-                <div class="input-field-group">
-                    <label for="password"><i class="fa-solid fa-lock"></i> Contraseña</label>
-                    <div class="input-wrapper">
-                        <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
-                    </div>
+                <div style="text-align:center; margin-bottom:22px;">
+                    <img src="img/logo-sira.png.png" alt="SIRA" style="height:50px; margin-bottom:8px;">
+                    <h1 id="authMainTitle" style="font-size:1.45rem; margin:0 0 4px 0;">Bienvenido a SIRA</h1>
+                    <p id="authMainSubtitle" style="margin:0; font-size:0.88rem; color:var(--s4-muted);">Ingresa a tu estación clínica o portal de terapia</p>
                 </div>
 
-                <!-- Olvidaste contraseña -->
-                <div id="forgotPasswordContainer" class="forgot-pass-wrapper">
-                    <a href="#" id="forgotPasswordBtn">¿Olvidaste tu contraseña?</a>
+                <!-- Selector de Modo -->
+                <div class="s4-segmented-tabs">
+                    <button type="button" id="tabLogin" class="s4-seg-tab active" onclick="cambiarModoAuth(false)">
+                        Iniciar Sesión
+                    </button>
+                    <button type="button" id="tabRegister" class="s4-seg-tab" onclick="cambiarModoAuth(true)">
+                        Crear Cuenta
+                    </button>
                 </div>
 
-                <!-- Campos de Registro (Ocultos por defecto) -->
-                <div id="registerFields" class="register-extra-fields" style="display: none;">
-                    
-                    <div class="input-field-group">
-                        <label for="nombre"><i class="fa-regular fa-user"></i> Nombre Completo</label>
-                        <div class="input-wrapper">
-                            <input type="text" id="nombre" placeholder="Ej: Dr. Roberto Gómez o Carlos Pérez">
-                        </div>
-                    </div>
-
-                    <div class="input-field-group">
-                        <label style="font-size: 0.82rem; color: #94a3b8; font-weight: 700; margin-bottom: 8px; display: block; text-transform: uppercase; letter-spacing: 0.5px;">
-                            <i class="fa-solid fa-id-badge text-primary"></i> Selecciona tu Perfil
+                <form id="authForm">
+                    <!-- Campos Extra de Registro -->
+                    <div id="registerFields" style="display: none;">
+                        <label style="font-size:0.78rem; font-weight:700; color:var(--s4-muted); text-transform:uppercase; display:block; margin-bottom:8px;">
+                            Elige tu Tipo de Cuenta
                         </label>
-                        
-                        <!-- Select nativo oculto para compatibilidad total con Firebase Auth -->
+
                         <select id="rol" style="display: none;">
                             <option value="paciente" selected>paciente</option>
                             <option value="doctor">doctor</option>
                         </select>
 
-                        <!-- Tarjetas visuales interactivas de rol -->
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 15px;">
-                            <div id="roleCardPaciente" class="role-select-card" onclick="seleccionarRolVisual('paciente')" style="background: rgba(59, 130, 246, 0.18); border: 2px solid #3b82f6; border-radius: 14px; padding: 14px 10px; text-align: center; cursor: pointer; transition: all 0.2s ease;">
-                                <div style="font-size: 1.8rem; color: #38bdf8; margin-bottom: 6px;"><i class="fa-solid fa-wheelchair"></i></div>
-                                <strong style="display: block; font-size: 0.92rem; color: white;">Soy Paciente</strong>
-                                <small style="color: #94a3b8; font-size: 0.72rem;">Rehabilitación con IA</small>
+                        <div class="s4-role-grid">
+                            <div id="roleCardPaciente" class="s4-role-card selected-pac" onclick="seleccionarRolVisual('paciente')">
+                                <div style="font-size:1.55rem; color:var(--s4-primary); margin-bottom:4px;"><i class="fa-solid fa-heart-pulse"></i></div>
+                                <strong style="display:block; font-size:0.88rem; color:var(--s4-text);">Soy Paciente</strong>
+                                <small style="color:var(--s4-muted); font-size:0.72rem;">Terapia guiada IA</small>
                             </div>
+                            <div id="roleCardDoctor" class="s4-role-card" onclick="seleccionarRolVisual('doctor')">
+                                <div style="font-size:1.55rem; color:var(--s4-success); margin-bottom:4px;"><i class="fa-solid fa-user-doctor"></i></div>
+                                <strong style="display:block; font-size:0.88rem; color:var(--s4-text);">Fisioterapeuta</strong>
+                                <small style="color:var(--s4-muted); font-size:0.72rem;">Estación clínica</small>
+                            </div>
+                        </div>
 
-                            <div id="roleCardDoctor" class="role-select-card" onclick="seleccionarRolVisual('doctor')" style="background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 14px 10px; text-align: center; cursor: pointer; transition: all 0.2s ease;">
-                                <div style="font-size: 1.8rem; color: #10b981; margin-bottom: 6px;"><i class="fa-solid fa-user-doctor"></i></div>
-                                <strong style="display: block; font-size: 0.92rem; color: white;">Fisioterapeuta</strong>
-                                <small style="color: #94a3b8; font-size: 0.72rem;">Supervisión médica</small>
-                            </div>
+                        <div style="margin-bottom: 14px;">
+                            <label for="nombre" style="font-size:0.8rem; font-weight:700; color:var(--s4-text-2); display:block; margin-bottom:6px;">Nombre y Apellido Completo</label>
+                            <input type="text" id="nombre" placeholder="Ej: Lic. Mariana Rivas o Carlos Pérez" style="margin-bottom:0;">
                         </div>
                     </div>
 
+                    <div style="margin-bottom: 14px;">
+                        <label for="email" style="font-size:0.8rem; font-weight:700; color:var(--s4-text-2); display:block; margin-bottom:6px;">Correo Electrónico</label>
+                        <input type="email" id="email" placeholder="correo@ejemplo.com" required autocomplete="email" style="margin-bottom:0;">
+                    </div>
+
+                    <div style="margin-bottom: 10px;">
+                        <label for="password" style="font-size:0.8rem; font-weight:700; color:var(--s4-text-2); display:block; margin-bottom:6px;">Contraseña</label>
+                        <input type="password" id="password" placeholder="Mínimo 6 caracteres" required autocomplete="current-password" style="margin-bottom:0;">
+                    </div>
+
+                    <div id="forgotPasswordContainer" style="text-align:right; margin-bottom:18px;">
+                        <a href="#" id="forgotPasswordBtn" style="font-size:0.82rem; color:var(--s4-primary); text-decoration:none; font-weight:600;">¿Olvidaste tu contraseña?</a>
+                    </div>
+
+                    <button type="submit" id="btnSubmitAuth" class="s4-btn-primary" style="width:100%; justify-content:center; padding:14px; margin-top:6px;">
+                        <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión
+                    </button>
+                </form>
+
+                <div style="text-align:center; margin-top:20px; font-size:0.86rem; color:var(--s4-muted);">
+                    <span id="toggleText">¿Aún no tienes una cuenta?</span>
+                    <a href="#" id="toggleBtn" onclick="toggleModoAuth(event)" style="color:var(--s4-primary); font-weight:700; text-decoration:none; margin-left:4px;">Crea una cuenta aquí</a>
                 </div>
-
-                <!-- Botón de acción principal -->
-                <button type="submit" id="btnSubmitAuth" class="btn-primary btn-auth-submit">
-                    <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión
-                </button>
-
-            </form>
-
-            <div class="auth-footer-help">
-                <p>
-                    <span id="toggleText">¿Aún no tienes una cuenta?</span> 
-                    <a href="#" id="toggleBtn" onclick="toggleModoAuth(event)">Crea una cuenta aquí</a>
-                </p>
             </div>
 
-            <div class="auth-security-notice">
-                <i class="fa-solid fa-lock"></i> Conexión Segura con Cifrado en Tiempo Real
+            <div style="text-align:center; font-size:0.76rem; color:var(--s4-muted); margin-top:16px;">
+                <i class="fa-solid fa-shield-halved" style="color:var(--s4-primary);"></i> Conexión cifrada • SIRA HealthTech
             </div>
-
-        </div>
+        </main>
     </div>
 
-    <!-- Script Inline Inmediato para Garantizar la Interactividad Visual de las Pestañas -->
     <script>
-        // Detectar si está en file://
         if (window.location.protocol === 'file:') {
             const notice = document.getElementById('fileProtocolNotice');
             if (notice) notice.style.display = 'block';
         }
 
-        // Función global para alternar pestañas
-        window.cambiarModoAuth = function(esRegistro) {
-            window.isRegisteringMode = esRegistro;
-            
+        window.isRegisteringMode = false;
+
+        window.cambiarModoAuth = function(registrar) {
+            window.isRegisteringMode = registrar;
             const registerFields = document.getElementById('registerFields');
+            const forgotContainer = document.getElementById('forgotPasswordContainer');
             const toggleText = document.getElementById('toggleText');
             const toggleBtn = document.getElementById('toggleBtn');
             const btnSubmit = document.getElementById('btnSubmitAuth');
             const tabLogin = document.getElementById('tabLogin');
             const tabRegister = document.getElementById('tabRegister');
-            const forgotContainer = document.getElementById('forgotPasswordContainer');
             const inputNombre = document.getElementById('nombre');
+            const mainTitle = document.getElementById('authMainTitle');
+            const mainSub = document.getElementById('authMainSubtitle');
 
-            if (esRegistro) {
+            if (registrar) {
                 if (registerFields) registerFields.style.display = 'block';
                 if (forgotContainer) forgotContainer.style.display = 'none';
                 if (toggleText) toggleText.innerText = "¿Ya tienes cuenta?";
                 if (toggleBtn) toggleBtn.innerText = "Inicia Sesión aquí";
-                if (btnSubmit) btnSubmit.innerHTML = '<i class="fa-solid fa-user-plus"></i> Crear Cuenta';
+                if (btnSubmit) btnSubmit.innerHTML = '<i class="fa-solid fa-user-plus"></i> Crear Mi Cuenta';
                 if (tabRegister) tabRegister.classList.add('active');
                 if (tabLogin) tabLogin.classList.remove('active');
                 if (inputNombre) inputNombre.setAttribute('required', 'required');
+                if (mainTitle) mainTitle.innerText = "Crear Cuenta en SIRA";
+                if (mainSub) mainSub.innerText = "Configura tu perfil clínico o de paciente en segundos";
             } else {
                 if (registerFields) registerFields.style.display = 'none';
                 if (forgotContainer) forgotContainer.style.display = 'block';
@@ -217,6 +328,8 @@
                 if (tabLogin) tabLogin.classList.add('active');
                 if (tabRegister) tabRegister.classList.remove('active');
                 if (inputNombre) inputNombre.removeAttribute('required');
+                if (mainTitle) mainTitle.innerText = "Bienvenido a SIRA";
+                if (mainSub) mainSub.innerText = "Ingresa a tu estación clínica o portal de terapia";
             }
         };
 
@@ -229,42 +342,23 @@
             const cardPac = document.getElementById('roleCardPaciente');
             const cardDoc = document.getElementById('roleCardDoctor');
             const selectRol = document.getElementById('rol');
-
             if (rol === 'paciente') {
-                if (cardPac) {
-                    cardPac.style.background = 'rgba(59, 130, 246, 0.18)';
-                    cardPac.style.border = '2px solid #3b82f6';
-                }
-                if (cardDoc) {
-                    cardDoc.style.background = 'rgba(30, 41, 59, 0.5)';
-                    cardDoc.style.border = '1px solid rgba(255, 255, 255, 0.08)';
-                }
+                cardPac.classList.add('selected-pac');
+                cardDoc.classList.remove('selected-doc');
                 if (selectRol) selectRol.value = 'paciente';
             } else {
-                if (cardDoc) {
-                    cardDoc.style.background = 'rgba(16, 185, 129, 0.18)';
-                    cardDoc.style.border = '2px solid #10b981';
-                }
-                if (cardPac) {
-                    cardPac.style.background = 'rgba(30, 41, 59, 0.5)';
-                    cardPac.style.border = '1px solid rgba(255, 255, 255, 0.08)';
-                }
+                cardDoc.classList.add('selected-doc');
+                cardPac.classList.remove('selected-pac');
                 if (selectRol) selectRol.value = 'doctor';
             }
         };
 
-        // Leer parámetro ?mode=register de la URL
         document.addEventListener('DOMContentLoaded', () => {
             const params = new URLSearchParams(window.location.search);
-            if (params.get('mode') === 'register') {
-                window.cambiarModoAuth(true);
-            } else {
-                window.cambiarModoAuth(false);
-            }
+            window.cambiarModoAuth(params.get('mode') === 'register');
         });
     </script>
 
-    <!-- Script de Firebase Auth -->
     <script type="module" src="./js/auth.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="js/pwa-install.js" defer></script>
