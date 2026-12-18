@@ -1,5 +1,7 @@
 import { auth, db } from './firebase-config.js';
 import { signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getLicenseStatus, asegurarLicenciaInicial, tienePagoPendiente, renderLicenseBanner, abrirModalPago } from './licencia.js';
+import { PAYMENT_CONFIG } from './payment-config.js';
 import { collection, query, where, getDocs, addDoc, doc, updateDoc, getDoc, deleteDoc, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 // ==========================================
@@ -23,6 +25,28 @@ let selectedPatientId = null;
 let chartInstance = null;
 let listaPacientesCache = [];
 let doctorProfileCache = {};
+let licenseStatus = null;
+
+function licenciaBloqueada() {
+    return !!licenseStatus && (licenseStatus.estado === 'vencida' || licenseStatus.estado === 'sin_licencia');
+}
+
+async function refrescarLicenciaUI() {
+    if (!auth.currentUser) return;
+    const snap = await getDoc(doc(db, "users", auth.currentUser.uid));
+    if (!snap.exists()) return;
+    const data = snap.data();
+    licenseStatus = getLicenseStatus(data);
+    doctorProfileCache = licenseStatus.plan === 'starter' ? { ...data, clinicaLogo: '', firmaDigital: '' } : data;
+    const pendiente = await tienePagoPendiente(auth.currentUser.uid);
+    renderLicenseBanner(document.getElementById('licenseBanner'), licenseStatus, pendiente, () => window.abrirPagoLicencia());
+}
+
+window.abrirPagoLicencia = async (plan = 'pro') => {
+    if (!auth.currentUser) return;
+    const enviado = await abrirModalPago(auth.currentUser.uid, doctorProfileCache, plan);
+    if (enviado) refrescarLicenciaUI();
+};
 const sesionesHistorialMap = new Map();
 
 // ELEMENTOS DOM
@@ -291,6 +315,19 @@ async function loadIncomingRequests() {
 }
 
 window.responderSolicitud = async (reqId, respuesta, pacienteUid) => {
+    if (respuesta === 'aceptado' && licenseStatus && licenseStatus.plan === 'starter' && listaPacientesCache.length >= PAYMENT_CONFIG.planes.starter.maxPacientes) {
+        const r = await Swal.fire({
+            icon: 'info',
+            title: 'Límite del Plan Inicial',
+            text: `Tu plan permite hasta ${PAYMENT_CONFIG.planes.starter.maxPacientes} pacientes activos. Pasa al Plan Pro para pacientes ilimitados.`,
+            showCancelButton: true,
+            confirmButtonText: 'Ver Plan Pro',
+            cancelButtonText: 'Ahora no',
+            confirmButtonColor: '#0284c7'
+        });
+        if (r.isConfirmed) window.abrirPagoLicencia('pro');
+        return;
+    }
     await updateDoc(doc(db, "requests", reqId), { estado: respuesta });
 
     try {
@@ -487,6 +524,20 @@ window.desvincular = async (id, nombre) => {
 // 6. ASIGNAR EJERCICIO Y PRESCRIBIR
 // ==========================================
 document.getElementById('assignForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (licenciaBloqueada()) {
+        const r = await Swal.fire({
+            icon: 'warning',
+            title: 'Licencia vencida',
+            text: 'Renueva tu plan para seguir prescribiendo rutinas. Tus pacientes y su historial siguen intactos.',
+            showCancelButton: true,
+            confirmButtonText: 'Renovar Ahora',
+            cancelButtonText: 'Cerrar',
+            confirmButtonColor: '#0284c7'
+        });
+        if (r.isConfirmed) window.abrirPagoLicencia();
+        return;
+    }
     e.preventDefault();
 
     if (!selectedPatientId) {
@@ -1037,7 +1088,9 @@ auth.onAuthStateChanged(async (user) => {
         const docSnap = await getDoc(doc(db, "users", user.uid));
         if (docSnap.exists() && docSnap.data().rol === "doctor") {
             const dataDr = docSnap.data();
-            doctorProfileCache = dataDr;
+            const dataLic = await asegurarLicenciaInicial(user.uid, dataDr);
+            doctorProfileCache = dataLic;
+            await refrescarLicenciaUI();
 
             if (doctorNameHeader) {
                 doctorNameHeader.innerText = dataDr.nombre || "Fisioterapeuta";

@@ -43,6 +43,11 @@
                         <i class="fa-solid fa-users-gear"></i>
                         <span>Control de Usuarios</span>
                     </button>
+                    <button type="button" class="s4-nav-item" data-s4-nav="view-adm-pagos" onclick="switchSiraView('view-adm-pagos')">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <span>Pagos y Licencias</span>
+                        <span id="badgePagosPendientes" style="display:none; margin-left:auto; background:var(--s4-danger); color:#fff; font-size:0.7rem; font-weight:800; min-width:20px; height:20px; border-radius:999px; align-items:center; justify-content:center; padding:0 6px;">0</span>
+                    </button>
                     <button type="button" class="s4-nav-item" data-s4-nav="view-adm-auditoria" onclick="switchSiraView('view-adm-auditoria')">
                         <i class="fa-solid fa-shield-halved"></i>
                         <span>Bitácora y Rutinas</span>
@@ -168,6 +173,36 @@
                     </div>
                 </section>
 
+                <!-- VISTA: PAGOS Y LICENCIAS -->
+                <section id="view-adm-pagos" class="s4-view-panel">
+                    <div class="pro-card">
+                        <div class="pro-card-header" style="flex-wrap: wrap; gap: 10px;">
+                            <div>
+                                <h3 class="pro-card-title"><i class="fa-solid fa-credit-card" style="color:var(--s4-success);"></i> Comprobantes de Pago y Licencias</h3>
+                                <small style="color:var(--s4-muted);">Verifica la referencia y la captura; al aprobar se activan 30 días de licencia al especialista.</small>
+                            </div>
+                        </div>
+                        <div class="pro-table-wrapper">
+                            <table class="pro-table">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Especialista</th>
+                                        <th>Plan</th>
+                                        <th>Método</th>
+                                        <th>Referencia</th>
+                                        <th>Captura</th>
+                                        <th>Estado / Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pagosTable">
+                                    <tr><td colspan="7" style="text-align:center; padding: 24px; color: var(--s4-muted);">Cargando pagos...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
                 <!-- VISTA 3: BITÁCORA Y MONITOREO DE RUTINAS -->
                 <section id="view-adm-auditoria" class="s4-view-panel">
                     <div class="pro-card" style="margin-bottom: 24px;">
@@ -255,6 +290,10 @@
             <i class="fa-solid fa-users-gear"></i>
             <span>Usuarios</span>
         </button>
+        <button type="button" class="s4-dock-btn" data-s4-nav="view-adm-pagos" onclick="switchSiraView('view-adm-pagos')">
+            <i class="fa-solid fa-credit-card"></i>
+            <span>Pagos <b id="dockPagosPendientes" style="display:none; background:var(--s4-danger); color:#fff; border-radius:999px; padding:0 6px; font-size:0.66rem; margin-left:2px;">0</b></span>
+        </button>
         <button type="button" class="s4-dock-btn" data-s4-nav="view-adm-auditoria" onclick="switchSiraView('view-adm-auditoria')">
             <i class="fa-solid fa-shield-halved"></i>
             <span>Auditoría</span>
@@ -262,6 +301,7 @@
     </nav>
 
     <script type="module" src="js/admin.js"></script>
+    <script type="module" src="js/admin-pagos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="js/pwa-install.js" defer></script>

@@ -841,3 +841,47 @@ input:focus, select:focus, textarea:focus, .pro-input:focus {
         padding: 0 16px;
     }
 }
+
+/* ==========================================================================
+   LICENCIAS, PLANES Y CHECKOUT (Pago Móvil / Binance)
+   ========================================================================== */
+.lic-banner { display:flex; align-items:center; gap:14px; padding:14px 18px; border-radius:16px; margin-bottom:22px; border:1px solid var(--s4-border); background:var(--s4-surface); box-shadow:var(--s4-shadow-sm); flex-wrap:wrap; }
+.lic-banner-icon { width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.15rem; flex-shrink:0; }
+.lic-banner-text { flex:1; min-width:220px; display:flex; flex-direction:column; gap:2px; }
+.lic-banner-text strong { font-size:0.95rem; color:var(--s4-text); }
+.lic-banner-text span { font-size:0.82rem; color:var(--s4-muted); }
+.lic-banner-btn { background:var(--s4-grad); color:#fff; border:none; padding:10px 18px; border-radius:11px; font-weight:700; font-size:0.84rem; cursor:pointer; }
+.lic-info .lic-banner-icon { background:var(--s4-primary-soft); color:var(--s4-primary); }
+.lic-ok .lic-banner-icon { background:var(--s4-success-soft); color:var(--s4-success); }
+.lic-warning { border-color:var(--s4-warning); }
+.lic-warning .lic-banner-icon { background:var(--s4-warning-soft); color:var(--s4-warning); }
+.lic-danger { border-color:var(--s4-danger); }
+.lic-danger .lic-banner-icon { background:var(--s4-danger-soft); color:var(--s4-danger); }
+
+.pay-swal-popup { background:var(--s4-surface) !important; color:var(--s4-text) !important; }
+.pay-swal-popup .swal2-title { color:var(--s4-text) !important; font-size:1.35rem; }
+.pay-modal { text-align:left; }
+.pay-step { font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--s4-muted); margin:16px 0 8px 0; }
+.pay-plans { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.pay-plan { border:2px solid var(--s4-border); background:var(--s4-surface-2); border-radius:14px; padding:12px; cursor:pointer; display:flex; flex-direction:column; gap:2px; transition:all .18s ease; }
+.pay-plan strong { font-size:0.85rem; color:var(--s4-text); }
+.pay-plan small { color:var(--s4-muted); font-size:0.72rem; }
+.pay-plan-price { font-size:1.6rem; font-weight:800; color:var(--s4-primary); line-height:1.1; }
+.pay-plan-price small { font-size:0.78rem; color:var(--s4-muted); }
+.pay-plan.active { border-color:var(--s4-primary-bright); background:var(--s4-primary-soft); }
+.pay-tabs { display:grid; grid-template-columns:1fr 1fr; gap:6px; background:var(--s4-surface-2); border:1px solid var(--s4-border); padding:4px; border-radius:12px; margin-bottom:10px; }
+.pay-tab { border:none; background:transparent; color:var(--s4-muted); padding:9px; border-radius:9px; font-weight:700; font-size:0.84rem; cursor:pointer; }
+.pay-tab.active { background:var(--s4-surface); color:var(--s4-primary); box-shadow:var(--s4-shadow-sm); }
+.pay-panel { background:var(--s4-surface-2); border:1px solid var(--s4-border); border-radius:14px; padding:12px 14px; }
+.pay-total { font-size:0.86rem; color:var(--s4-text-2); margin-bottom:8px; }
+.pay-total strong { color:var(--s4-success); }
+.pay-row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:7px 0; border-bottom:1px dashed var(--s4-border); }
+.pay-label { display:block; font-size:0.68rem; text-transform:uppercase; color:var(--s4-muted); font-weight:700; }
+.pay-value { font-size:0.92rem; color:var(--s4-text); word-break:break-all; }
+.pay-copy { background:var(--s4-primary-soft); color:var(--s4-primary); border:none; width:34px; height:34px; border-radius:9px; cursor:pointer; }
+.pay-note { font-size:0.76rem; color:var(--s4-muted); margin-top:8px; }
+.pay-input { margin:0 0 10px 0 !important; width:100% !important; box-sizing:border-box; }
+.pay-file { display:flex; align-items:center; gap:10px; border:2px dashed var(--s4-border-strong); border-radius:12px; padding:12px 14px; cursor:pointer; color:var(--s4-text-2); font-size:0.86rem; font-weight:600; }
+.pay-file:hover { border-color:var(--s4-primary); color:var(--s4-primary); }
+.pay-methods-strip { max-width:760px; margin:28px auto 0 auto; display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+.pay-method-chip { display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border-radius:999px; background:var(--s4-surface); border:1px solid var(--s4-border-strong); font-size:0.84rem; font-weight:700; color:var(--s4-text-2); }

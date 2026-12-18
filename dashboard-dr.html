@@ -55,6 +55,14 @@
                     </button>
                 </nav>
 
+                <div class="s4-nav-group-label" style="margin-top: 20px;">Mi Suscripción</div>
+                <nav class="s4-nav-list">
+                    <button type="button" class="s4-nav-item" onclick="abrirPagoLicencia()">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <span>Mi Plan y Pagos</span>
+                    </button>
+                </nav>
+
                 <div class="s4-nav-group-label" style="margin-top: 20px;">Consultorio</div>
                 <nav class="s4-nav-list">
                     <a href="perfil.html" class="s4-nav-item">
@@ -135,6 +143,9 @@
 
                 <!-- Avatar oculto auxiliar para compatibilidad con doctor.js -->
                 <div id="heroDoctorAvatar" style="display:none;"></div>
+
+                <!-- Estado de Licencia / Suscripción -->
+                <div id="licenseBanner"></div>
 
                 <!-- FILA DE MÉTRICAS CLÍNICAS (Visible siempre arriba) -->
                 <div class="quick-stats-grid" style="margin-bottom: 24px;">

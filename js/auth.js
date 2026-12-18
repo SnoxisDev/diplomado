@@ -49,6 +49,7 @@ if (authForm) {
                     email: email,
                     rol: rol,
                     fecha_registro: new Date(),
+                    ...(rol === 'doctor' ? { plan: 'trial', licencia_vence: new Date(Date.now() + 14 * 86400000) } : {}),
                     estado: "activo"
                 });
 
